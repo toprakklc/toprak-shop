@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr" style="--ui-scale: 1.0500; --shadow-x: 15px; --shadow-y: 15px; --shadow-blur: 15px; --shadow-spread: -2px; --shadow-alpha: 0.564; --plaque-scale: 1.000;"><head></head><body style="background-color: rgb(27, 28, 30);" class="">``html
+<html lang="tr" style="--ui-scale: 1.0500; --shadow-x: 15px; --shadow-y: 15px; --shadow-blur: 15px; --shadow-spread: -2px; --shadow-alpha: 0.564; --plaque-scale: 1.000;"><head>  <link id="siteFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23262320'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe6' font-family='Georgia,serif' font-size='28' letter-spacing='2'%3ETK%3C/text%3E%3C/svg%3E" />
+</head><body style="background-color: rgb(27, 28, 30);" class="">``html
 
 
 
@@ -651,6 +652,19 @@
             <div class="field-heading">Başlık</div>
             <div class="ctrl-row"><div class="ctrl-label-row"><span>Ana Başlık</span></div><input type="text" class="ctrl-input" id="inputBrandTitle"></div>
             <div class="ctrl-row"><div class="ctrl-label-row"><span>Alt Yazı</span></div><input type="text" class="ctrl-input" id="inputBrandSub"></div>
+            <div class="ctrl-row">
+              <div class="ctrl-label-row"><span>Sekme Başlığı</span></div>
+              <input type="text" class="ctrl-input" id="inputPageTitle" placeholder="TOPRAK KILIÇ Shop" />
+            </div>
+            <div class="ctrl-row" style="margin-top:4px;">
+              <div class="ctrl-label-row"><span>Sekme Logosu (Favicon)</span></div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <img id="faviconPreviewImg" src="" alt="" style="width:26px;height:26px;border-radius:4px;object-fit:cover;border:1px solid rgba(0,0,0,0.14);background:#262320;" />
+                <button type="button" class="small-btn" id="uploadFaviconBtn" style="flex:1;">Logo Yükle</button>
+                <button type="button" class="small-btn" id="resetFaviconBtn">TK</button>
+              </div>
+              <input type="file" id="faviconFileInput" accept="image/*" hidden />
+            </div>
           </div>
 
           <!-- AYDINLIK MOD: DOKU, RENK VE IŞIK -->
@@ -2268,6 +2282,78 @@
 
     let resizeTimer = null;
     window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { fullRefresh(true); if (state.activeArtworkId) openDetailModal(state.activeArtworkId); }, 150); });
+
+    
+    /* === v2.2 & v2.3: SEKME LOGOSU (FAVICON) & ÖZEL SEKME BAŞLIĞI === */
+    const DEFAULT_FAVICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23262320'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe6' font-family='Georgia,serif' font-size='28' letter-spacing='2'%3ETK%3C/text%3E%3C/svg%3E";
+    function applyFavicon() {
+      const link = document.getElementById('siteFavicon');
+      const prev = document.getElementById('faviconPreviewImg');
+      const src = (galleryData.settings && galleryData.settings.faviconSrc) ? galleryData.settings.faviconSrc : DEFAULT_FAVICON_SVG;
+      if (link) link.href = src;
+      if (prev) prev.src = src;
+    }
+
+    (function bindV23HeadControls() {
+      const _prevRenderBrand = renderBrandHeader;
+      renderBrandHeader = function() {
+        _prevRenderBrand();
+        const custom = (galleryData.settings.pageTitle || '').trim();
+        if (custom) document.title = custom;
+        applyFavicon();
+      };
+
+      const _prevPopGal = populateGalleryControls;
+      populateGalleryControls = function() {
+        _prevPopGal();
+        const inp = document.getElementById('inputPageTitle');
+        if (inp) inp.value = galleryData.settings.pageTitle || '';
+      };
+
+      const ptInp = document.getElementById('inputPageTitle');
+      if (ptInp) {
+        ptInp.addEventListener('input', (e) => {
+          galleryData.settings.pageTitle = e.target.value;
+          renderBrandHeader();
+          persistToStorage();
+        });
+      }
+
+      const upBtn = document.getElementById('uploadFaviconBtn');
+      const rstBtn = document.getElementById('resetFaviconBtn');
+      const fInp = document.getElementById('faviconFileInput');
+      if (upBtn && fInp) {
+        upBtn.addEventListener('click', () => fInp.click());
+        fInp.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+              const ctx = c.getContext('2d');
+              const minS = Math.min(img.naturalWidth, img.naturalHeight);
+              ctx.drawImage(img, (img.naturalWidth - minS) / 2, (img.naturalHeight - minS) / 2, minS, minS, 0, 0, 128, 128);
+              galleryData.settings.faviconSrc = c.toDataURL('image/png');
+              applyFavicon();
+              persistToStorage();
+            };
+            img.src = ev.target.result;
+          };
+          r.readAsDataURL(file);
+          e.target.value = '';
+        });
+      }
+      if (rstBtn) {
+        rstBtn.addEventListener('click', () => {
+          galleryData.settings.faviconSrc = '';
+          applyFavicon();
+          persistToStorage();
+        });
+      }
+      renderBrandHeader();
+    })();
 
     (function init() {
       const params = new URLSearchParams(window.location.search);
