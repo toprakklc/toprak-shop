@@ -392,6 +392,111 @@
     .cart-contact-btn { width: 100%; height: calc(48px * var(--ui-scale)); border: none; background: #262320; color: #f6f4f0; font-family: inherit; font-size: calc(14px * var(--ui-scale)); cursor: pointer; }
     body.dark-mode .cart-contact-btn { background: #ece7df; color: #1b1917; }
     .cart-contact-btn:disabled { opacity: 0.38; cursor: default; }
+  
+    /* === v2.0 MOBİL DÜZEN (<= 768px) === */
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 16px 18px 0 18px !important;
+        align-items: center;
+      }
+      body.builder-open .top-nav { padding-right: 18px !important; }
+      .brand-logo { font-size: 32px !important; }
+      .brand-sub { font-size: 11.5px !important; margin-top: 3px !important; }
+      .top-right-controls { gap: 13px !important; margin-top: 0 !important; }
+      .utility-icon-btn { font-size: 13px !important; padding: 6px 2px !important; }
+      .theme-icon-svg { width: 18px !important; height: 18px !important; }
+      .cart-icon-svg { width: 32px !important; height: 27px !important; }
+      .cart-count-num { font-size: 16px !important; margin-top: 2px !important; }
+
+      .pan-arrow { width: 36px !important; height: 72px !important; top: 46% !important; }
+      .pan-arrow svg { width: 18px !important; height: 30px !important; }
+      .pan-arrow.pan-left { left: 4px !important; }
+      .pan-arrow.pan-right { right: 4px !important; }
+      body.builder-open .pan-arrow.pan-right { right: 4px !important; }
+
+      .floor-copyright { right: 20px !important; font-size: 10.5px !important; }
+      .builder-launcher { right: 14px !important; bottom: 12px !important; height: 32px !important; padding: 0 12px !important; font-size: 11.5px !important; }
+      .builder-panel { width: 100vw !important; max-width: 100vw !important; }
+      .builder-scroll { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+
+      /* Mobil Yakınlaşma Ekranı (Üstte fotoğraf, altta bilgiler) */
+      .detail-overlay {
+        align-items: flex-start !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y !important;
+        padding: 62px 20px 40px !important;
+      }
+      .detail-close {
+        position: fixed !important;
+        top: 14px !important;
+        right: 14px !important;
+        width: 42px !important;
+        height: 42px !important;
+        z-index: 85;
+      }
+      .detail-close svg { width: 22px !important; height: 22px !important; }
+      .detail-layout {
+        width: 100% !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        align-items: stretch !important;
+      }
+      .detail-artwork-stage {
+        height: auto !important;
+        min-height: 180px;
+        padding: 4px 0 8px;
+      }
+      .detail-divider {
+        width: 100% !important;
+        height: 1px !important;
+        background: linear-gradient(to right, rgba(40,37,34,0.04), rgba(40,37,34,0.22) 20%, rgba(40,37,34,0.22) 80%, rgba(40,37,34,0.04)) !important;
+      }
+      body.dark-mode .detail-divider {
+        background: linear-gradient(to right, rgba(240,235,228,0.04), rgba(240,235,228,0.22) 20%, rgba(240,235,228,0.22) 80%, rgba(240,235,228,0.04)) !important;
+      }
+      .detail-artist { font-size: 11px !important; margin-bottom: 6px !important; }
+      .detail-title-row { margin-bottom: 16px !important; }
+      .detail-title { font-size: 24px !important; }
+      .edition-gold-star { width: 28px !important; height: 28px !important; }
+      .detail-specs { gap: 10px !important; margin-bottom: 18px !important; }
+      .spec-row { font-size: 13.5px !important; padding-bottom: 9px !important; gap: 12px !important; }
+      .open-edition-options { gap: 14px !important; margin-bottom: 18px !important; }
+      .option-group { gap: 8px !important; padding-bottom: 12px !important; }
+      .option-group-label { font-size: 12.5px !important; }
+      .radio-choice-btn { font-size: 14px !important; gap: 9px !important; padding: 3px 0 !important; }
+      .radio-circle { width: 14px !important; height: 14px !important; }
+      .muted-note-text { font-size: 11.5px !important; }
+      .paper-note-indent { margin-left: 23px !important; }
+      .detail-price-action { gap: 14px !important; margin-top: 4px !important; }
+      .detail-price { font-size: 20px !important; }
+      .add-cart-btn { min-width: 150px !important; height: 44px !important; padding: 0 18px !important; font-size: 13.5px !important; }
+
+      /* Mobil Sepet Çekmecesi */
+      .cart-drawer { width: 100vw !important; max-width: 100vw !important; }
+      .cart-header { padding: 18px 20px 14px !important; }
+      .cart-heading { font-size: 18px !important; }
+      .cart-heading-count { font-size: 14px !important; }
+      .cart-close { width: 38px !important; height: 38px !important; }
+      .cart-close svg { width: 20px !important; height: 20px !important; }
+      .cart-body { padding: 16px 20px !important; touch-action: pan-y !important; -webkit-overflow-scrolling: touch; }
+      .cart-item { grid-template-columns: 62px 1fr auto !important; gap: 12px !important; padding-bottom: 14px !important; }
+      .cart-thumb-wrap { width: 62px !important; height: 62px !important; padding: 4px !important; }
+      .cart-item-title { font-size: 14.5px !important; }
+      .cart-item-dim { font-size: 12px !important; }
+      .cart-item-price { font-size: 13.5px !important; }
+      .cart-remove-btn { font-size: 12px !important; }
+      .cart-footer { padding: 14px 20px 22px !important; gap: 10px !important; }
+      .cart-total-label { font-size: 13.5px !important; }
+      .cart-total-value { font-size: 18px !important; }
+      .cart-contact-btn { height: 46px !important; font-size: 14px !important; }
+      .contact-input, .contact-textarea { font-size: 16px !important; padding: 10px 12px !important; }
+      .contact-field label { font-size: 12.5px !important; }
+      .contact-back-btn { font-size: 13px !important; }
+    }
+
   </style>
 
 
@@ -672,7 +777,7 @@
             <button type="button" class="text-action-btn" id="resetGalleryBtn">Sıfırla</button>
           </div>
         </div>
-        <div id="builderVersionTag" style="font-size:10.5px;color:#8d867e;letter-spacing:0.04em;text-align:right;">v1.1</div>
+        <div id="builderVersionTag" style="font-size:10.5px;color:#8d867e;letter-spacing:0.04em;text-align:right;">v2.0</div>
         <input type="file" id="importJsonInput" accept="application/json" hidden="">
       </div>
     </aside>
@@ -1047,24 +1152,54 @@
 
     function computeMetrics() {
       state.viewportW = window.innerWidth; state.viewportH = window.innerHeight;
-      state.scale = Math.max(0.72, Math.min(state.viewportW / BASE_REF.width, (state.viewportH / BASE_REF.height) * 1.12));
+      const isMobile = state.viewportW <= 768;
+
+      if (isMobile) {
+        let maxW = 320;
+        galleryData.artworks.forEach((a) => {
+          const bw = getArtworkBox(a).outerW;
+          if (bw > maxW) maxW = bw;
+        });
+        const mobScaleW = (state.viewportW * 0.76) / maxW;
+        const mobScaleH = (state.viewportH * 0.50) / 360;
+        state.scale = Math.max(0.58, Math.min(0.92, Math.min(mobScaleW, mobScaleH)));
+      } else {
+        state.scale = Math.max(0.72, Math.min(state.viewportW / BASE_REF.width, (state.viewportH / BASE_REF.height) * 1.12));
+      }
+
       document.documentElement.style.setProperty('--ui-scale', state.scale.toFixed(4));
       applyShadowCssVars();
 
-      state.floorH = Math.round(Math.max(66, state.viewportH * 0.115));
+      state.floorH = Math.round(Math.max(isMobile ? 54 : 66, state.viewportH * (isMobile ? 0.105 : 0.115)));
       state.wallH = state.viewportH - state.floorH;
 
-      const gap = Number(galleryData.settings.artworkGap) || 118, pScale = (Number(galleryData.settings.plaqueScale) || 100) / 100;
-      let cursorX = BASE_REF.startX, lastRightEdge = BASE_REF.width;
+      const gap = isMobile
+        ? Math.max(82, Math.round((state.viewportW / state.scale) * 0.24))
+        : (Number(galleryData.settings.artworkGap) || 118);
+      const pScale = (Number(galleryData.settings.plaqueScale) || 100) / 100;
+
+      const firstBox = galleryData.artworks[0] ? getArtworkBox(galleryData.artworks[0]) : { outerW: 260 };
+      let cursorX = isMobile
+        ? Math.max(26, Math.round((state.viewportW / state.scale - firstBox.outerW) / 2))
+        : BASE_REF.startX;
+      let lastRightEdge = BASE_REF.width;
+      let lastOuterW = 260;
+
       state.layoutMap.clear();
       galleryData.artworks.forEach((art) => {
         const box = getArtworkBox(art);
         state.layoutMap.set(art.id, { x: cursorX, ...box });
-        lastRightEdge = cursorX + box.outerW + 18 + Math.round(47 * pScale);
+        lastOuterW = box.outerW;
+        lastRightEdge = isMobile
+          ? (cursorX + box.outerW)
+          : (cursorX + box.outerW + 18 + Math.round(47 * pScale));
         cursorX += box.outerW + gap;
       });
 
-      const baseWorldW = Math.max(BASE_REF.width, lastRightEdge + 68);
+      const baseWorldW = isMobile
+        ? Math.max(state.viewportW / state.scale, lastRightEdge + Math.max(36, Math.round((state.viewportW / state.scale - lastOuterW) / 2)))
+        : Math.max(BASE_REF.width, lastRightEdge + 68);
+
       state.worldW = Math.max(state.viewportW, Math.round(baseWorldW * state.scale));
       state.maxPanX = Math.max(0, state.worldW - state.viewportW);
       state.targetPanX = Math.max(0, Math.min(state.maxPanX, state.targetPanX));
@@ -1482,10 +1617,15 @@
 
     function renderArtworksOnWall() {
       dom.artworksLayer.innerHTML = '';
-      const s = state.scale, pScale = (Number(galleryData.settings.plaqueScale) || 100) / 100;
+      const s = state.scale;
+      const isMobile = state.viewportW <= 768;
+      const pScale = ((Number(galleryData.settings.plaqueScale) || 100) / 100) * (isMobile ? 1.38 : 1);
+
       let maxH = 340; state.layoutMap.forEach((l) => { if (l.outerH > maxH) maxH = l.outerH; });
-      const th = (Math.min(440, maxH) * s) / 2, minY = 122 * s + th, maxY = state.wallH - 70 * s - th;
-      const eyeY = minY > maxY ? (minY + maxY) / 2 : Math.max(minY, Math.min(maxY, state.wallH * 0.54));
+      const th = (Math.min(440, maxH) * s) / 2;
+      const minY = (isMobile ? 86 : 122 * s) + th;
+      const maxY = state.wallH - (isMobile ? 82 : 70 * s) - th;
+      const eyeY = minY > maxY ? (minY + maxY) / 2 : Math.max(minY, Math.min(maxY, state.wallH * (isMobile ? 0.49 : 0.54)));
 
       galleryData.artworks.forEach((art) => {
         const layout = state.layoutMap.get(art.id); if (!layout) return;
@@ -1498,14 +1638,23 @@
 
         const fBtn = document.createElement('button'); fBtn.type = 'button'; fBtn.className = 'frame-button';
         fBtn.appendChild(buildFrameElement(art, s));
-        fBtn.addEventListener('click', () => state.builderOpen ? selectArtworkInBuilder(art.id, true) : openDetailModal(art.id));
+        fBtn.addEventListener('click', () => {
+          if (Date.now() < (state.suppressClickUntil || 0)) return;
+          state.builderOpen ? selectArtworkInBuilder(art.id, true) : openDetailModal(art.id);
+        });
 
         const pw = Math.round(47 * s * pScale), ph = Math.round(43 * s * pScale);
         const plaque = document.createElement('div');
         plaque.className = 'wall-plaque' + (state.cartItems.has(art.id) ? ' in-cart' : '');
         plaque.dataset.artworkId = art.id;
         plaque.style.width = pw + 'px'; plaque.style.height = ph + 'px';
-        plaque.style.left = (w + Math.round(18 * s)) + 'px'; plaque.style.top = (h - ph) + 'px';
+        if (isMobile) {
+          plaque.style.left = Math.max(0, w - pw) + 'px';
+          plaque.style.top = (h + 12) + 'px';
+        } else {
+          plaque.style.left = (w + Math.round(18 * s)) + 'px';
+          plaque.style.top = (h - ph) + 'px';
+        }
 
         if (art.isEditioned) {
           const pShort = (art.paper || '').split(' ')[0] || '';
@@ -1514,7 +1663,10 @@
           const fs = (art.sizeOptions && art.sizeOptions[0]) ? art.sizeOptions[0].label : '';
           plaque.innerHTML = `<div class="plaque-artist">${art.artist || ''}</div><div class="plaque-title">${art.title || ''}</div><div class="plaque-meta">${fs}${art.sizeOptions && art.sizeOptions.length > 1 ? '+' : ''}</div><div class="plaque-meta">Fine Art / Std</div><div class="plaque-meta">${formatPrice(getStartingPrice(art))}+</div><span class="plaque-red-dot"></span>`;
         }
-        plaque.addEventListener('click', () => state.builderOpen ? selectArtworkInBuilder(art.id, true) : openDetailModal(art.id));
+        plaque.addEventListener('click', () => {
+          if (Date.now() < (state.suppressClickUntil || 0)) return;
+          state.builderOpen ? selectArtworkInBuilder(art.id, true) : openDetailModal(art.id);
+        });
         slot.appendChild(fBtn); slot.appendChild(plaque); dom.artworksLayer.appendChild(slot);
       });
     }
@@ -1785,8 +1937,14 @@
       dom.world.style.transform = `translate3d(${(-state.panX).toFixed(2)}px,0,0)`;
       requestAnimationFrame(animateCamera);
     }
-    dom.panRightBtn.addEventListener('click', () => setTargetPan(state.targetPanX + BASE_REF.panStep * state.scale));
-    dom.panLeftBtn.addEventListener('click', () => setTargetPan(state.targetPanX - BASE_REF.panStep * state.scale));
+    dom.panRightBtn.addEventListener('click', () => {
+      const step = state.viewportW <= 768 ? state.viewportW * 0.85 : BASE_REF.panStep * state.scale;
+      setTargetPan(state.targetPanX + step);
+    });
+    dom.panLeftBtn.addEventListener('click', () => {
+      const step = state.viewportW <= 768 ? state.viewportW * 0.85 : BASE_REF.panStep * state.scale;
+      setTargetPan(state.targetPanX - step);
+    });
     window.addEventListener('wheel', (e) => {
       if (e.target && e.target.closest && e.target.closest('.builder-panel')) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); return; }
       if (dom.cartDrawer.classList.contains('open')) { const inBody = e.target && e.target.closest && e.target.closest('.cart-body'); if (!inBody || Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); return; }
@@ -1797,6 +1955,45 @@
       setTargetPan(state.targetPanX + delta);
     }, { passive: false });
     window.addEventListener('dragstart', (e) => e.preventDefault());
+
+    /* Mobil Tek Parmak Dokunmatik Kaydırma (Touch Swipe + Momentum) */
+    (function initTouchSwipe() {
+      let active = false, startX = 0, startY = 0, lastX = 0, lastT = 0, vel = 0, axis = null, dragged = false;
+      function isBlockedTarget(t) {
+        return !t || !t.closest ? false : Boolean(t.closest('.builder-panel, .cart-drawer, .detail-overlay'));
+      }
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || isBlockedTarget(e.target)) { active = false; return; }
+        if (dom.detailOverlay.classList.contains('open') || dom.cartDrawer.classList.contains('open')) { active = false; return; }
+        const t0 = e.touches[0];
+        active = true; dragged = false; axis = null; vel = 0;
+        startX = lastX = t0.clientX; startY = t0.clientY; lastT = Date.now();
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!active || e.touches.length !== 1) return;
+        const t0 = e.touches[0], dx = lastX - t0.clientX, totalX = Math.abs(t0.clientX - startX), totalY = Math.abs(t0.clientY - startY);
+        if (!axis && (totalX > 6 || totalY > 6)) axis = totalX >= totalY ? 'x' : 'y';
+        if (axis !== 'x') return;
+        e.preventDefault();
+        dragged = true;
+        const now = Date.now(), dt = Math.max(8, now - lastT);
+        vel = vel * 0.4 + (dx / dt) * 0.6;
+        lastX = t0.clientX; lastT = now;
+        setTargetPan(state.targetPanX + dx * 1.05);
+        state.panX = state.targetPanX;
+      }, { passive: false });
+
+      window.addEventListener('touchend', () => {
+        if (!active) return;
+        active = false;
+        if (dragged) {
+          setTargetPan(state.targetPanX + vel * 190);
+          state.suppressClickUntil = Date.now() + 280;
+        }
+        dragged = false;
+      }, { passive: true });
+    })();
 
     /* Yakınlaşma Modalı */
     function getCurrentSelectionForArtwork(art) {
@@ -1851,12 +2048,18 @@
     function openDetailModal(id) {
       const art = galleryData.artworks.find((i) => i.id === id); if (!art) return;
       state.activeArtworkId = id;
+      const isMobile = state.viewportW <= 768;
       const ex = state.cartItems.get(id);
       state.activeOpenSizeIdx = ex && typeof ex.sizeIdx === 'number' ? ex.sizeIdx : 0;
       state.activeOpenPaperType = ex && ex.paperType === 'standard' ? 'standard' : 'fineart';
-      const box = getArtworkBox(art), sc = Math.min(Math.min(540 * state.scale, state.viewportW * 0.44) / box.outerW, Math.min(540 * state.scale, state.viewportH * 0.72) / box.outerH);
+      const box = getArtworkBox(art);
+      const maxW = isMobile ? (state.viewportW - 56) : Math.min(540 * state.scale, state.viewportW * 0.44);
+      const maxH = isMobile ? (state.viewportH * 0.36) : Math.min(540 * state.scale, state.viewportH * 0.72);
+      const sc = Math.min(maxW / box.outerW, maxH / box.outerH);
       dom.detailArtworkStage.innerHTML = ''; dom.detailArtworkStage.appendChild(buildFrameElement(art, sc));
-      renderActiveArtworkDetailSpecs(); syncDetailCartButton(); dom.detailOverlay.classList.add('open');
+      renderActiveArtworkDetailSpecs(); syncDetailCartButton();
+      dom.detailOverlay.scrollTop = 0;
+      dom.detailOverlay.classList.add('open');
     }
     function closeDetailModal() { dom.detailOverlay.classList.remove('open'); state.activeArtworkId = null; }
     function syncDetailCartButton() {
