@@ -498,6 +498,18 @@
       .contact-back-btn { font-size: 13px !important; }
     }
 
+  
+    /* === v2.1 MOBİL ALT BUTON VE DİNAMİK YÜKSEKLİK DÜZELTMESİ === */
+    .gallery-viewport { height: auto !important; bottom: 0 !important; }
+    .cart-drawer, .builder-panel { top: 0 !important; bottom: 0 !important; height: auto !important; }
+    .cart-footer { padding-bottom: max(calc(20px * var(--ui-scale)), env(safe-area-inset-bottom)) !important; }
+    @media (max-width: 768px) {
+      .detail-overlay { top: 0 !important; bottom: 0 !important; height: auto !important; }
+      .cart-drawer { top: 0 !important; bottom: 0 !important; height: auto !important; }
+      .cart-footer { padding: 12px 18px max(16px, env(safe-area-inset-bottom)) !important; gap: 8px !important; }
+      .cart-contact-btn { height: 44px !important; }
+    }
+
   </style>
 
 
@@ -647,15 +659,12 @@
           </div>
         </div>
 
-        <div class="builder-pane active" id="tabGallery">
+        <div class="builder-pane" id="tabGallery">
           <div class="ctrl-card">
-            <div class="field-heading">Başlık</div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Ana Başlık</span></div><input type="text" class="ctrl-input" id="inputBrandTitle"></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Alt Yazı</span></div><input type="text" class="ctrl-input" id="inputBrandSub"></div>
-            <div class="ctrl-row">
-              <div class="ctrl-label-row"><span>Sekme Başlığı</span></div>
-              <input type="text" class="ctrl-input" id="inputPageTitle" placeholder="TOPRAK KILIÇ Shop" />
-            </div>
+            <div class="field-heading">Başlık &amp; Sekme</div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Ana Başlık</span></div><input type="text" class="ctrl-input" id="inputBrandTitle" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Alt Yazı</span></div><input type="text" class="ctrl-input" id="inputBrandSub" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Sekme Başlığı</span></div><input type="text" class="ctrl-input" id="inputPageTitle" placeholder="TOPRAK KILIÇ Shop" /></div>
             <div class="ctrl-row" style="margin-top:4px;">
               <div class="ctrl-label-row"><span>Sekme Logosu (Favicon)</span></div>
               <div style="display:flex;gap:8px;align-items:center;">
@@ -667,132 +676,144 @@
             </div>
           </div>
 
-          <!-- AYDINLIK MOD: DOKU, RENK VE IŞIK -->
           <div class="ctrl-card">
-            <div class="field-heading">Aydınlık Mod (Doku, Renk &amp; Işık)</div>
+            <div class="field-heading">Aydınlık Mod (Doku, Renk, Işık &amp; Gölge)</div>
             <div class="ctrl-grid-2">
               <div class="ctrl-row">
                 <div class="ctrl-label-row"><span>Duvar Dokusu</span></div>
                 <select class="ctrl-select" id="selLightWallTex">
-                  <option value="stucco">Mala Sıva</option>
-                  <option value="plaster">Kireç Sıva</option>
-                  <option value="concrete">Brüt Beton</option>
-                  <option value="linen">Keten Doku</option>
-                  <option value="limestone">Kireçtaşı</option>
-                  <option value="smooth">Düz Mat</option>
+                  <option value="stucco">Mala Sıva</option><option value="plaster">Kireç Sıva</option>
+                  <option value="concrete">Brüt Beton</option><option value="linen">Keten Doku</option>
+                  <option value="limestone">Kireçtaşı</option><option value="smooth">Düz Mat</option>
                 </select>
               </div>
               <div class="ctrl-row">
                 <div class="ctrl-label-row"><span>Zemin Dokusu</span></div>
                 <select class="ctrl-select" id="selLightFloorTex">
-                  <option value="concrete">Mat Beton</option>
-                  <option value="polished">Parlak Beton</option>
-                  <option value="wood">Ahşap Parke</option>
-                  <option value="terrazzo">Terrazzo</option>
-                  <option value="slate">Doğal Taş</option>
-                  <option value="smooth">Düz Epoksi</option>
+                  <option value="concrete">Mat Beton</option><option value="polished">Parlak Beton</option>
+                  <option value="wood">Ahşap Parke</option><option value="terrazzo">Terrazzo</option>
+                  <option value="slate">Doğal Taş</option><option value="smooth">Düz Epoksi</option>
                 </select>
               </div>
             </div>
             <div class="ctrl-row">
-              <div class="ctrl-label-row"><span>Duvar Rengi</span><span class="ctrl-val" id="valLightWall">#c7bfb5</span></div>
+              <div class="ctrl-label-row"><span>Duvar Rengi</span><span class="ctrl-val" id="valLightWall"></span></div>
               <div class="swatch-bar" id="lightWallSwatches">
-                <button type="button" class="swatch-btn active" data-color="#c7bfb5" style="background:#c7bfb5;"></button>
+                <button type="button" class="swatch-btn" data-color="#c7bfb5" style="background:#c7bfb5;"></button>
                 <button type="button" class="swatch-btn" data-color="#d8d2ca" style="background:#d8d2ca;"></button>
                 <button type="button" class="swatch-btn" data-color="#e4e2de" style="background:#e4e2de;"></button>
                 <button type="button" class="swatch-btn" data-color="#bab5ad" style="background:#bab5ad;"></button>
                 <button type="button" class="swatch-btn" data-color="#9c968e" style="background:#9c968e;"></button>
-                <label class="color-picker-wrap"><input type="color" id="inputLightWall"></label>
+                <label class="color-picker-wrap"><input type="color" id="inputLightWall" /></label>
               </div>
             </div>
             <div class="ctrl-row">
-              <div class="ctrl-label-row"><span>Zemin Rengi</span><span class="ctrl-val" id="valLightFloor">#232323</span></div>
+              <div class="ctrl-label-row"><span>Zemin Rengi</span><span class="ctrl-val" id="valLightFloor"></span></div>
               <div class="swatch-bar" id="lightFloorSwatches">
                 <button type="button" class="swatch-btn" data-color="#454749" style="background:#454749;"></button>
                 <button type="button" class="swatch-btn" data-color="#313335" style="background:#313335;"></button>
                 <button type="button" class="swatch-btn" data-color="#5d5f61" style="background:#5d5f61;"></button>
                 <button type="button" class="swatch-btn" data-color="#523723" style="background:#523723;" title="Ceviz Ahşap"></button>
-                <label class="color-picker-wrap"><input type="color" id="inputLightFloor"></label>
+                <label class="color-picker-wrap"><input type="color" id="inputLightFloor" /></label>
               </div>
             </div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Tavan Spot Işıkları</span></div><div class="segmented-toggle" id="lightSpotToggle"><button type="button" class="seg-btn" data-spot="false">Kapalı</button><button type="button" class="seg-btn active" data-spot="true">Açık</button></div></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Pencere Gün Işığı</span><span class="ctrl-val" id="valLightSun">100%</span></div><input type="range" class="ctrl-range" id="inputLightSun" min="0" max="130" step="5"></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Tavan Spot Işıkları</span></div><div class="segmented-toggle" id="lightSpotToggle"><button type="button" class="seg-btn" data-spot="false">Kapalı</button><button type="button" class="seg-btn" data-spot="true">Açık</button></div></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Pencere Gün Işığı</span><span class="ctrl-val" id="valLightSun"></span></div><input type="range" class="ctrl-range" id="inputLightSun" min="0" max="130" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gündüz Gölge Yoğunluğu</span><span class="ctrl-val" id="valShadowIntensity"></span></div><input type="range" class="ctrl-range" id="inputShadowIntensity" min="0" max="160" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gündüz Gölge Sertliği</span><span class="ctrl-val" id="valShadowHardness"></span></div><input type="range" class="ctrl-range" id="inputShadowHardness" min="0" max="100" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gündüz Gölge Yönü</span></div><div class="segmented-toggle cols-3" id="shadowDirToggle"><button type="button" class="seg-btn" data-dir="left">Soldan</button><button type="button" class="seg-btn" data-dir="top">Üstten</button><button type="button" class="seg-btn" data-dir="right">Sağdan</button></div></div>
           </div>
 
-          <!-- KARANLIK MOD: BAĞIMSIZ DOKU, RENK VE IŞIK -->
           <div class="ctrl-card">
-            <div class="field-heading">Karanlık Mod (Doku, Renk &amp; Işık)</div>
+            <div class="field-heading">Karanlık Mod (Doku, Renk, Işık &amp; Gölge)</div>
             <div class="ctrl-grid-2">
               <div class="ctrl-row">
                 <div class="ctrl-label-row"><span>Karanlık Duvar Dokusu</span></div>
                 <select class="ctrl-select" id="selDarkWallTex">
-                  <option value="stucco">Mala Sıva</option>
-                  <option value="plaster">Kireç Sıva</option>
-                  <option value="concrete">Brüt Beton</option>
-                  <option value="linen">Keten Doku</option>
-                  <option value="limestone">Kireçtaşı</option>
-                  <option value="smooth">Düz Mat</option>
+                  <option value="stucco">Mala Sıva</option><option value="plaster">Kireç Sıva</option>
+                  <option value="concrete">Brüt Beton</option><option value="linen">Keten Doku</option>
+                  <option value="limestone">Kireçtaşı</option><option value="smooth">Düz Mat</option>
                 </select>
               </div>
               <div class="ctrl-row">
                 <div class="ctrl-label-row"><span>Karanlık Zemin Dokusu</span></div>
                 <select class="ctrl-select" id="selDarkFloorTex">
-                  <option value="concrete">Mat Beton</option>
-                  <option value="polished">Parlak Beton</option>
-                  <option value="wood">Ahşap Parke</option>
-                  <option value="terrazzo">Terrazzo</option>
-                  <option value="slate">Doğal Taş</option>
-                  <option value="smooth">Düz Epoksi</option>
+                  <option value="concrete">Mat Beton</option><option value="polished">Parlak Beton</option>
+                  <option value="wood">Ahşap Parke</option><option value="terrazzo">Terrazzo</option>
+                  <option value="slate">Doğal Taş</option><option value="smooth">Düz Epoksi</option>
                 </select>
               </div>
             </div>
             <div class="ctrl-row">
-              <div class="ctrl-label-row"><span>Karanlık Duvar</span><span class="ctrl-val" id="valDarkWall">#1b1c1e</span></div>
+              <div class="ctrl-label-row"><span>Karanlık Duvar</span><span class="ctrl-val" id="valDarkWall"></span></div>
               <div class="swatch-bar" id="darkWallSwatches">
                 <button type="button" class="swatch-btn" data-color="#262524" style="background:#262524;"></button>
-                <button type="button" class="swatch-btn active" data-color="#1b1c1e" style="background:#1b1c1e;"></button>
+                <button type="button" class="swatch-btn" data-color="#1b1c1e" style="background:#1b1c1e;"></button>
                 <button type="button" class="swatch-btn" data-color="#302c28" style="background:#302c28;"></button>
                 <button type="button" class="swatch-btn" data-color="#22272a" style="background:#22272a;"></button>
                 <button type="button" class="swatch-btn" data-color="#141414" style="background:#141414;"></button>
-                <label class="color-picker-wrap"><input type="color" id="inputDarkWall"></label>
+                <label class="color-picker-wrap"><input type="color" id="inputDarkWall" /></label>
               </div>
             </div>
             <div class="ctrl-row">
-              <div class="ctrl-label-row"><span>Karanlık Zemin</span><span class="ctrl-val" id="valDarkFloor">#1c0f07</span></div>
+              <div class="ctrl-label-row"><span>Karanlık Zemin</span><span class="ctrl-val" id="valDarkFloor"></span></div>
               <div class="swatch-bar" id="darkFloorSwatches">
                 <button type="button" class="swatch-btn" data-color="#151617" style="background:#151617;"></button>
                 <button type="button" class="swatch-btn" data-color="#1f2022" style="background:#1f2022;"></button>
                 <button type="button" class="swatch-btn" data-color="#0d0e0f" style="background:#0d0e0f;"></button>
                 <button type="button" class="swatch-btn" data-color="#2b1b11" style="background:#2b1b11;" title="Koyu Ahşap"></button>
-                <label class="color-picker-wrap"><input type="color" id="inputDarkFloor"></label>
+                <label class="color-picker-wrap"><input type="color" id="inputDarkFloor" /></label>
               </div>
             </div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Mod Spotları</span></div><div class="segmented-toggle" id="darkSpotToggle"><button type="button" class="seg-btn" data-spot="false">Kapalı</button><button type="button" class="seg-btn active" data-spot="true">Açık</button></div></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Mod Pencere Işığı</span><span class="ctrl-val" id="valDarkSun">0%</span></div><input type="range" class="ctrl-range" id="inputDarkSun" min="0" max="130" step="5"></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Mod Spotları</span></div><div class="segmented-toggle" id="darkSpotToggle"><button type="button" class="seg-btn" data-spot="false">Kapalı</button><button type="button" class="seg-btn" data-spot="true">Açık</button></div></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Mod Pencere Işığı</span><span class="ctrl-val" id="valDarkSun"></span></div><input type="range" class="ctrl-range" id="inputDarkSun" min="0" max="130" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gece Gölge Yoğunluğu</span><span class="ctrl-val" id="valDarkShadowIntensity"></span></div><input type="range" class="ctrl-range" id="inputDarkShadowIntensity" min="0" max="160" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gece Gölge Sertliği</span><span class="ctrl-val" id="valDarkShadowHardness"></span></div><input type="range" class="ctrl-range" id="inputDarkShadowHardness" min="0" max="100" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gece Gölge Yönü</span></div><div class="segmented-toggle cols-3" id="darkShadowDirToggle"><button type="button" class="seg-btn" data-dir="left">Soldan</button><button type="button" class="seg-btn" data-dir="top">Üstten</button><button type="button" class="seg-btn" data-dir="right">Sağdan</button></div></div>
           </div>
 
           <div class="ctrl-card">
-            <div class="field-heading">Gölge, Künye &amp; Yerleşim</div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gölge Yoğunluğu</span><span class="ctrl-val" id="valShadowIntensity">100%</span></div><input type="range" class="ctrl-range" id="inputShadowIntensity" min="0" max="160" step="5"></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gölge Sertliği</span><span class="ctrl-val" id="valShadowHardness">70%</span></div><input type="range" class="ctrl-range" id="inputShadowHardness" min="0" max="100" step="5"></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Gölge Yönü</span></div><div class="segmented-toggle cols-3" id="shadowDirToggle"><button type="button" class="seg-btn active" data-dir="left">Soldan</button><button type="button" class="seg-btn" data-dir="top">Üstten</button><button type="button" class="seg-btn" data-dir="right">Sağdan</button></div></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Künye Boyutu</span><span class="ctrl-val" id="valPlaqueScale">100%</span></div><input type="range" class="ctrl-range" id="inputPlaqueScale" min="65" max="180" step="5"></div>
-            <div class="ctrl-row"><div class="ctrl-label-row"><span>Eserler Arası Boşluk</span><span class="ctrl-val" id="valArtworkGap">118 px</span></div><input type="range" class="ctrl-range" id="inputArtworkGap" min="76" max="220" step="2"></div>
+            <div class="field-heading">Künye &amp; Yerleşim</div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Künye Boyutu</span><span class="ctrl-val" id="valPlaqueScale"></span></div><input type="range" class="ctrl-range" id="inputPlaqueScale" min="65" max="180" step="5" /></div>
+            <div class="ctrl-row"><div class="ctrl-label-row"><span>Eserler Arası Boşluk</span><span class="ctrl-val" id="valArtworkGap"></span></div><input type="range" class="ctrl-range" id="inputArtworkGap" min="76" max="220" step="2" /></div>
           </div>
         </div>
       </div>
       <div class="builder-footer">
         <button type="button" class="publish-btn" id="exportHtmlBtn">Yayınla (Tek Dosya HTML İndir)</button>
         <div class="builder-footer-links">
-          <span class="save-status" id="saveStatus">Hafıza dolu — HTML İndir kullanın</span>
+          <span class="save-status" id="saveStatus">Otomatik kaydedildi</span>
           <div style="display:flex;gap:12px;">
             <button type="button" class="text-action-btn" id="exportJsonBtn">JSON Yedek</button>
             <button type="button" class="text-action-btn" id="importJsonBtn">Yükle</button>
             <button type="button" class="text-action-btn" id="resetGalleryBtn">Sıfırla</button>
           </div>
         </div>
-        <div id="builderVersionTag" style="font-size:10.5px;color:#8d867e;letter-spacing:0.04em;text-align:right;">v2.0</div>
-        <input type="file" id="importJsonInput" accept="application/json" hidden="">
+        <div style="display:flex;justify-content:flex-end;align-items:center;">
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.3 ▾</button>
+        </div>
+        <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:175px;overflow-y:auto;">
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.3</div>
+          <ul style="padding-left:15px;margin:0 0 8px;">
+            <li>Tarayıcı sekme başlığını Düzenle menüsünden değiştirme eklendi.</li>
+          </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.2</div>
+          <ul style="padding-left:15px;margin:0 0 8px;">
+            <li>Tarayıcı sekmesi ikonu (Favicon) için varsayılan TK monogramı ve logo yükleme eklendi.</li>
+          </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.1</div>
+          <ul style="padding-left:15px;margin:0 0 8px;">
+            <li>Mobilde alttaki "İletişime geç" butonunun görünmeme sorunu giderildi.</li>
+            <li>Detay veya sepet açıkken telefonun geri tuşuna basınca ana sergiye dönme eklendi.</li>
+            <li>Gece ve gündüz modları için ayrı gölge yoğunluğu, sertliği ve yönü ayarları eklendi.</li>
+            <li>Versiyon numarasına basınca sürüm notlarını görme eklendi.</li>
+          </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:2px;">v2.0</div>
+          <div style="color:#77716a;margin-bottom:6px;">Mobil uyumlu tasarım, tek parmakla kaydırma ve sınırsız taslak hafızası (IndexedDB).</div>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:2px;">v1.1</div>
+          <div style="color:#77716a;">İletişim formunda ürün sayısı gizlendi, versiyon etiketi eklendi.</div>
+        </div>
+        <input type="file" id="importJsonInput" accept="application/json" hidden />
       </div>
     </aside>
 
@@ -2088,8 +2109,8 @@
       else state.cartItems.set(art.id, getCurrentSelectionForArtwork(art));
       state.cartStep = 'list'; syncCartUI();
     });
-    dom.detailCloseBtn.addEventListener('click', closeDetailModal);
-    dom.detailOverlay.addEventListener('click', (e) => { if (e.target === dom.detailOverlay) closeDetailModal(); });
+    // handled by v2.1
+    // handled by v2.1
 
     /* Sepet, Çerçeve/Cam Seçenekleri, Kargo Notu ve Mail Gönderimi */
     function syncCartUI() {
@@ -2265,9 +2286,9 @@
 
     function openCartDrawer() { closeDetailModal(); closeBuilder(); if (state.cartStep === 'sent' && state.cartItems.size > 0) state.cartStep = 'list'; renderCartDrawer(); dom.cartBackdrop.classList.add('open'); dom.cartDrawer.classList.add('open'); }
     function closeCartDrawer() { dom.cartBackdrop.classList.remove('open'); dom.cartDrawer.classList.remove('open'); if (state.cartStep === 'sent') state.cartStep = 'list'; }
-    dom.cartNavBtn.addEventListener('click', openCartDrawer);
-    dom.cartCloseBtn.addEventListener('click', closeCartDrawer);
-    dom.cartBackdrop.addEventListener('click', closeCartDrawer);
+    // handled by v2.1
+    // handled by v2.1
+    // handled by v2.1
 
     /* Klavye & Resize */
     dom.brandHome.addEventListener('click', (e) => { e.preventDefault(); closeDetailModal(); closeCartDrawer(); setTargetPan(0); });
@@ -2353,6 +2374,151 @@
         });
       }
       renderBrandHeader();
+    })();
+
+    
+    /* === v2.1: GECE/GÜNDÜZ AYRI GÖLGE + GERİ TUŞU + SÜRÜM NOTLARI === */
+    function ensureThemeShadows() {
+      const st = galleryData.settings;
+      if (typeof st.lightShadowIntensity !== 'number') st.lightShadowIntensity = st.shadowIntensity ?? 100;
+      if (typeof st.lightShadowHardness !== 'number') st.lightShadowHardness = st.shadowHardness ?? 50;
+      if (!st.lightShadowDirection) st.lightShadowDirection = st.shadowDirection || 'left';
+      if (typeof st.darkShadowIntensity !== 'number') st.darkShadowIntensity = 115;
+      if (typeof st.darkShadowHardness !== 'number') st.darkShadowHardness = 35;
+      if (!st.darkShadowDirection) st.darkShadowDirection = 'top';
+    }
+
+    applyShadowCssVars = function() {
+      ensureThemeShadows();
+      const st = galleryData.settings;
+      const intensity = Math.max(0, Number(state.darkMode ? st.darkShadowIntensity : st.lightShadowIntensity)) / 100;
+      const hardness = Math.max(0, Math.min(100, Number(state.darkMode ? st.darkShadowHardness : st.lightShadowHardness))) / 100;
+      const dir = state.darkMode ? st.darkShadowDirection : st.lightShadowDirection;
+      const darkBoost = state.darkMode ? 1.35 : 1.0;
+      const softness = 1 - hardness;
+      const blur = Math.round(3 + softness * 40);
+      const spread = Math.round(0 - softness * 6);
+      let sx = 15, sy = 15;
+      if (dir === 'top') { sx = 0; sy = 18; }
+      else if (dir === 'right') { sx = -15; sy = 15; }
+      const alpha = Math.min(0.84, (0.32 + hardness * 0.14) * intensity * darkBoost);
+      const r = document.documentElement.style;
+      r.setProperty('--shadow-x', sx + 'px'); r.setProperty('--shadow-y', sy + 'px');
+      r.setProperty('--shadow-blur', blur + 'px'); r.setProperty('--shadow-spread', spread + 'px');
+      r.setProperty('--shadow-alpha', alpha.toFixed(3));
+      r.setProperty('--plaque-scale', ((Number(st.plaqueScale) || 100) / 100).toFixed(3));
+    };
+
+    function syncV21ShadowControls() {
+      ensureThemeShadows();
+      const st = galleryData.settings, g = (id) => document.getElementById(id);
+      const lInt = g('inputShadowIntensity'), lHard = g('inputShadowHardness'), lDir = g('shadowDirToggle');
+      const dInt = g('inputDarkShadowIntensity'), dHard = g('inputDarkShadowHardness'), dDir = g('darkShadowDirToggle');
+      if (lInt) { lInt.value = st.lightShadowIntensity; g('valShadowIntensity').textContent = `${st.lightShadowIntensity}%`; }
+      if (lHard) { lHard.value = st.lightShadowHardness; g('valShadowHardness').textContent = `${st.lightShadowHardness}%`; }
+      if (lDir) lDir.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.dir === st.lightShadowDirection));
+      if (dInt) { dInt.value = st.darkShadowIntensity; g('valDarkShadowIntensity').textContent = `${st.darkShadowIntensity}%`; }
+      if (dHard) { dHard.value = st.darkShadowHardness; g('valDarkShadowHardness').textContent = `${st.darkShadowHardness}%`; }
+      if (dDir) dDir.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.dir === st.darkShadowDirection));
+    }
+
+    (function bindV21Enhancements() {
+      ensureThemeShadows();
+      const g = (id) => document.getElementById(id);
+      const _origPopulateGallery = populateGalleryControls;
+      populateGalleryControls = function() {
+        _origPopulateGallery();
+        syncV21ShadowControls();
+      };
+
+      const replaceFresh = (el) => {
+        if (!el || !el.parentNode) return el;
+        const cl = el.cloneNode(true);
+        el.parentNode.replaceChild(cl, el);
+        return cl;
+      };
+
+      const lInt = replaceFresh(g('inputShadowIntensity'));
+      const lHard = replaceFresh(g('inputShadowHardness'));
+      const lDir = replaceFresh(g('shadowDirToggle'));
+      const dInt = g('inputDarkShadowIntensity'), dHard = g('inputDarkShadowHardness'), dDir = g('darkShadowDirToggle');
+
+      if (lInt) lInt.addEventListener('input', (e) => {
+        const v = +e.target.value; galleryData.settings.lightShadowIntensity = v; g('valShadowIntensity').textContent = `${v}%`;
+        if (state.darkMode) setDarkMode(false); else applyShadowCssVars();
+        persistToStorage();
+      });
+      if (lHard) lHard.addEventListener('input', (e) => {
+        const v = +e.target.value; galleryData.settings.lightShadowHardness = v; g('valShadowHardness').textContent = `${v}%`;
+        if (state.darkMode) setDarkMode(false); else applyShadowCssVars();
+        persistToStorage();
+      });
+      if (lDir) lDir.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
+        galleryData.settings.lightShadowDirection = b.dataset.dir;
+        if (state.darkMode) setDarkMode(false); else applyShadowCssVars();
+        syncV21ShadowControls(); persistToStorage();
+      }));
+
+      if (dInt) dInt.addEventListener('input', (e) => {
+        const v = +e.target.value; galleryData.settings.darkShadowIntensity = v; g('valDarkShadowIntensity').textContent = `${v}%`;
+        if (!state.darkMode) setDarkMode(true); else applyShadowCssVars();
+        persistToStorage();
+      });
+      if (dHard) dHard.addEventListener('input', (e) => {
+        const v = +e.target.value; galleryData.settings.darkShadowHardness = v; g('valDarkShadowHardness').textContent = `${v}%`;
+        if (!state.darkMode) setDarkMode(true); else applyShadowCssVars();
+        persistToStorage();
+      });
+      if (dDir) dDir.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
+        galleryData.settings.darkShadowDirection = b.dataset.dir;
+        if (!state.darkMode) setDarkMode(true); else applyShadowCssVars();
+        syncV21ShadowControls(); persistToStorage();
+      }));
+
+      const verBtn = g('builderVersionTag'), chBox = g('versionChangelogBox');
+      if (verBtn && chBox) {
+        verBtn.addEventListener('click', () => {
+          chBox.style.display = chBox.style.display === 'block' ? 'none' : 'block';
+        });
+      }
+
+      let ignorePop = false;
+      const _origOpenDetail = openDetailModal;
+      openDetailModal = function(id) {
+        _origOpenDetail(id);
+        if (!(history.state && history.state.shopView === 'detail')) history.pushState({ shopView: 'detail' }, '');
+      };
+      const _origCloseDetail = closeDetailModal;
+      closeDetailModal = function(fromPop = false) {
+        _origCloseDetail();
+        if (!fromPop && history.state && history.state.shopView === 'detail') { ignorePop = true; history.back(); }
+      };
+      const _origOpenCart = openCartDrawer;
+      openCartDrawer = function() {
+        const wasDetail = dom.detailOverlay.classList.contains('open');
+        _origOpenCart();
+        if (wasDetail && history.state && history.state.shopView === 'detail') history.replaceState({ shopView: 'cart' }, '');
+        else if (!(history.state && history.state.shopView === 'cart')) history.pushState({ shopView: 'cart' }, '');
+      };
+      const _origCloseCart = closeCartDrawer;
+      closeCartDrawer = function(fromPop = false) {
+        _origCloseCart();
+        if (!fromPop && history.state && history.state.shopView === 'cart') { ignorePop = true; history.back(); }
+      };
+
+      dom.detailCloseBtn.onclick = () => closeDetailModal(false);
+      dom.detailOverlay.onclick = (e) => { if (e.target === dom.detailOverlay) closeDetailModal(false); };
+      dom.cartCloseBtn.onclick = () => closeCartDrawer(false);
+      dom.cartBackdrop.onclick = () => closeCartDrawer(false);
+      dom.cartNavBtn.onclick = () => openCartDrawer();
+
+      window.addEventListener('popstate', () => {
+        if (ignorePop) { ignorePop = false; return; }
+        if (dom.cartDrawer.classList.contains('open')) _origCloseCart();
+        if (dom.detailOverlay.classList.contains('open')) _origCloseDetail();
+      });
+
+      applyShadowCssVars();
     })();
 
     (function init() {
