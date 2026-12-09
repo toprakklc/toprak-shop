@@ -1971,40 +1971,72 @@
     }
 
     async function handleInquirySubmit() {
-      const email = ($('custEmail')?.value || '').trim(), address = ($('custAddress')?.value || '').trim(), phone = ($('custPhone')?.value || '').trim();
-      const err = $('contactFormError');
-      if (!email || !email.includes('@') || !address || !phone) { if (err) err.classList.add('visible'); return; }
+      const email = (document.getElementById('custEmail')?.value || '').trim();
+      const address = (document.getElementById('custAddress')?.value || '').trim();
+      const phone = (document.getElementById('custPhone')?.value || '').trim();
+      const err = document.getElementById('contactFormError');
+      if (!email || !email.includes('@') || !address || !phone) {
+        if (err) err.classList.add('visible');
+        return;
+      }
       if (err) err.classList.remove('visible');
 
-      const { rows, total } = getCartItemsAndTotal();
-      const worksText = rows.map(({ art, sel }, i) => `${i + 1}. ${art.title} (${art.isEditioned ? 'Edisyonlu ' + art.edition : 'Edisyonsuz'}) | ${sel.dimensions} | ${sel.paper} | ${formatPrice(sel.price)}`).join('\n');
-      const frameText = state.wantFrame ? `Çerçeve istiyor (${state.wantGlass ? 'Cam istiyor' : 'Cam istemiyor'})` : 'Çerçeve istemiyor';
+      const cartInfo = getCartItemsAndTotal();
+      const rows = cartInfo.rows || (cartInfo.items || []).map((art) => ({
+        art,
+        sel: { dimensions: art.dimensions || '', paper: art.paper || '', price: art.price || 0 }
+      }));
+      const total = cartInfo.total || 0;
+
+      const worksText = rows.map(({ art, sel }, i) =>
+        `${i + 1}. ${art.title} (${art.isEditioned ? 'Edisyonlu ' + art.edition : 'Edisyonsuz'}) | ${sel.dimensions} | ${sel.paper} | ${formatPrice(sel.price)}`
+      ).join('\n');
+
+      const frameText = typeof state.wantFrame === 'boolean'
+        ? (state.wantFrame ? `Çerçeve istiyor (${state.wantGlass ? 'Cam istiyor' : 'Cam istemiyor'})` : 'Çerçeve istemiyor')
+        : 'Belirtilmedi';
 
       const mailSubject = `Toprak Kılıç Shop — Yeni Baskı Talebi (${rows.length} Eser)`;
       const mailBody = `Müşteri E-posta: ${email}\nAdres: ${address}\nCep Numarası: ${phone}\nÇerçeve / Cam: ${frameText}\n\nSeçilen Eserler:\n${worksText}\n\nToplam Tutar: ${formatPrice(total)}`;
-      state.lastMailtoHref = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
-      state.lastDeliveryLocal = window.location.protocol === 'file:';
 
-      state.isSubmitting = true; dom.cartContactBtn.disabled = true; dom.cartContactBtn.textContent = t('sending');
-      const fd = new FormData();
-      fd.append('_subject', mailSubject);
-      fd.append('_template', 'table');
-      fd.append('_captcha', 'false');
-      fd.append('Müşteri E-posta', email);
-      fd.append('Adres', address);
-      fd.append('Cep Numarası', phone);
-      fd.append('Çerçeve ve Cam Tercihi', frameText);
-      fd.append('Seçilen Eserler', worksText);
-      fd.append('Toplam Tutar', formatPrice(total));
+      state.isSubmitting = true;
+      dom.cartContactBtn.disabled = true;
+      dom.cartContactBtn.textContent = t('sending');
 
-      if (!state.lastDeliveryLocal) {
-        try {
-          const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
-          if (!res.ok) state.lastDeliveryLocal = true;
-        } catch (e) { state.lastDeliveryLocal = true; }
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '40429dcf-5f23-4eb6-814e-d6a56d63ee23',
+            subject: mailSubject,
+            from_name: 'Toprak Kılıç Shop',
+            email: email,
+            replyto: email,
+            'Cep Numarası': phone,
+            'Adres': address,
+            'Çerçeve ve Cam': frameText,
+            'Seçilen Eserler': worksText,
+            'Toplam Tutar': formatPrice(total),
+            message: mailBody
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          state.isSubmitting = false;
+          state.cartStep = 'sent';
+          renderCartDrawer();
+          return;
+        }
+      } catch (e) {}
+
+      state.isSubmitting = false;
+      dom.cartContactBtn.disabled = false;
+      dom.cartContactBtn.textContent = t('sendInquiry');
+      if (err) {
+        err.textContent = state.lang === 'en' ? 'Could not send message. Please try again.' : 'Mesaj gönderilemedi, lütfen tekrar deneyin.';
+        err.classList.add('visible');
       }
-
-      state.isSubmitting = false; state.cartStep = 'sent'; renderCartDrawer();
     }
 
     dom.cartContactBtn.addEventListener('click', () => {
