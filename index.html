@@ -394,78 +394,80 @@
     body.dark-mode .cart-contact-btn { background: #ece7df; color: #1b1917; }
     .cart-contact-btn:disabled { opacity: 0.38; cursor: default; }
   
-    /* === v2.0 MOBİL DÜZEN (<= 768px) === */
+    
+    /* === v2.4 MOBİL TAM DÜZELTME & GERÇEK EKRAN YÜKSEKLİĞİ === */
+    .gallery-viewport, .cart-drawer, .builder-panel {
+      height: var(--app-h, 100dvh) !important;
+      max-height: var(--app-h, 100dvh) !important;
+    }
+    .cart-body {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+    }
+    .cart-footer {
+      flex-shrink: 0 !important;
+      padding-bottom: max(calc(18px * var(--ui-scale)), env(safe-area-inset-bottom)) !important;
+    }
+
     @media (max-width: 768px) {
-      .top-nav {
-        padding: 16px 18px 0 18px !important;
-        align-items: center;
-      }
-      body.builder-open .top-nav { padding-right: 18px !important; }
-      .brand-logo { font-size: 32px !important; }
-      .brand-sub { font-size: 11.5px !important; margin-top: 3px !important; }
-      .top-right-controls { gap: 13px !important; margin-top: 0 !important; }
+      .top-nav { padding: 14px 16px 0 16px !important; align-items: center; }
+      body.builder-open .top-nav { padding-right: 16px !important; }
+      .brand-logo { font-size: 30px !important; }
+      .brand-sub { font-size: 11px !important; margin-top: 3px !important; }
+      .top-right-controls { gap: 12px !important; margin-top: 0 !important; }
       .utility-icon-btn { font-size: 13px !important; padding: 6px 2px !important; }
       .theme-icon-svg { width: 18px !important; height: 18px !important; }
       .cart-icon-svg { width: 32px !important; height: 27px !important; }
-      .cart-count-num { font-size: 16px !important; margin-top: 2px !important; }
+      .cart-count-num { font-size: 15.5px !important; margin-top: 2px !important; }
 
-      .pan-arrow { width: 36px !important; height: 72px !important; top: 46% !important; }
+      .pan-arrow { width: 34px !important; height: 68px !important; top: 46% !important; }
       .pan-arrow svg { width: 18px !important; height: 30px !important; }
       .pan-arrow.pan-left { left: 4px !important; }
       .pan-arrow.pan-right { right: 4px !important; }
       body.builder-open .pan-arrow.pan-right { right: 4px !important; }
 
-      .floor-copyright { right: 20px !important; font-size: 10.5px !important; }
+      .floor-copyright { right: 16px !important; font-size: 10.5px !important; }
       .builder-launcher { right: 14px !important; bottom: 12px !important; height: 32px !important; padding: 0 12px !important; font-size: 11.5px !important; }
       .builder-panel { width: 100vw !important; max-width: 100vw !important; }
-      .builder-scroll { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+      .builder-scroll { flex: 1 1 0% !important; min-height: 0 !important; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
 
-      /* Mobil Yakınlaşma Ekranı (Üstte fotoğraf, altta bilgiler) */
+      /* Mobil Yakınlaşma Ekranı */
       .detail-overlay {
+        height: var(--app-h, 100dvh) !important;
+        max-height: var(--app-h, 100dvh) !important;
         align-items: flex-start !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
         touch-action: pan-y !important;
-        padding: 62px 20px 40px !important;
+        padding: 58px 20px max(34px, env(safe-area-inset-bottom)) !important;
       }
       .detail-close {
-        position: fixed !important;
-        top: 14px !important;
-        right: 14px !important;
-        width: 42px !important;
-        height: 42px !important;
-        z-index: 85;
+        position: fixed !important; top: 12px !important; right: 12px !important;
+        width: 42px !important; height: 42px !important; z-index: 85;
       }
       .detail-close svg { width: 22px !important; height: 22px !important; }
       .detail-layout {
-        width: 100% !important;
-        height: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 20px !important;
-        align-items: stretch !important;
+        width: 100% !important; height: auto !important;
+        display: flex !important; flex-direction: column !important;
+        gap: 18px !important; align-items: stretch !important;
       }
-      .detail-artwork-stage {
-        height: auto !important;
-        min-height: 180px;
-        padding: 4px 0 8px;
-      }
+      .detail-artwork-stage { height: auto !important; min-height: 170px; padding: 2px 0 6px; }
       .detail-divider {
-        width: 100% !important;
-        height: 1px !important;
+        width: 100% !important; height: 1px !important;
         background: linear-gradient(to right, rgba(40,37,34,0.04), rgba(40,37,34,0.22) 20%, rgba(40,37,34,0.22) 80%, rgba(40,37,34,0.04)) !important;
       }
       body.dark-mode .detail-divider {
         background: linear-gradient(to right, rgba(240,235,228,0.04), rgba(240,235,228,0.22) 20%, rgba(240,235,228,0.22) 80%, rgba(240,235,228,0.04)) !important;
       }
-      .detail-artist { font-size: 11px !important; margin-bottom: 6px !important; }
-      .detail-title-row { margin-bottom: 16px !important; }
-      .detail-title { font-size: 24px !important; }
+      .detail-artist { font-size: 11px !important; margin-bottom: 5px !important; }
+      .detail-title-row { margin-bottom: 14px !important; }
+      .detail-title { font-size: 23px !important; }
       .edition-gold-star { width: 28px !important; height: 28px !important; }
-      .detail-specs { gap: 10px !important; margin-bottom: 18px !important; }
-      .spec-row { font-size: 13.5px !important; padding-bottom: 9px !important; gap: 12px !important; }
-      .open-edition-options { gap: 14px !important; margin-bottom: 18px !important; }
-      .option-group { gap: 8px !important; padding-bottom: 12px !important; }
+      .detail-specs { gap: 9px !important; margin-bottom: 16px !important; }
+      .spec-row { font-size: 13.5px !important; padding-bottom: 8px !important; gap: 12px !important; }
+      .open-edition-options { gap: 12px !important; margin-bottom: 16px !important; }
+      .option-group { gap: 7px !important; padding-bottom: 10px !important; }
       .option-group-label { font-size: 12.5px !important; }
       .radio-choice-btn { font-size: 14px !important; gap: 9px !important; padding: 3px 0 !important; }
       .radio-circle { width: 14px !important; height: 14px !important; }
@@ -473,41 +475,30 @@
       .paper-note-indent { margin-left: 23px !important; }
       .detail-price-action { gap: 14px !important; margin-top: 4px !important; }
       .detail-price { font-size: 20px !important; }
-      .add-cart-btn { min-width: 150px !important; height: 44px !important; padding: 0 18px !important; font-size: 13.5px !important; }
+      .add-cart-btn { min-width: 148px !important; height: 44px !important; padding: 0 18px !important; font-size: 13.5px !important; }
 
-      /* Mobil Sepet Çekmecesi */
+      /* Mobil Sepet Çekmecesi — Alt Buton Her Zaman Görünür */
       .cart-drawer { width: 100vw !important; max-width: 100vw !important; }
-      .cart-header { padding: 18px 20px 14px !important; }
-      .cart-heading { font-size: 18px !important; }
+      .cart-header { flex-shrink: 0 !important; padding: 14px 18px 12px !important; }
+      .cart-heading { font-size: 17.5px !important; }
       .cart-heading-count { font-size: 14px !important; }
-      .cart-close { width: 38px !important; height: 38px !important; }
+      .cart-close { width: 36px !important; height: 36px !important; }
       .cart-close svg { width: 20px !important; height: 20px !important; }
-      .cart-body { padding: 16px 20px !important; touch-action: pan-y !important; -webkit-overflow-scrolling: touch; }
-      .cart-item { grid-template-columns: 62px 1fr auto !important; gap: 12px !important; padding-bottom: 14px !important; }
-      .cart-thumb-wrap { width: 62px !important; height: 62px !important; padding: 4px !important; }
-      .cart-item-title { font-size: 14.5px !important; }
-      .cart-item-dim { font-size: 12px !important; }
+      .cart-body { padding: 14px 18px !important; touch-action: pan-y !important; -webkit-overflow-scrolling: touch; }
+      .cart-item { grid-template-columns: 58px 1fr auto !important; gap: 11px !important; padding-bottom: 12px !important; }
+      .cart-thumb-wrap { width: 58px !important; height: 58px !important; padding: 4px !important; }
+      .cart-item-title { font-size: 14px !important; }
+      .cart-item-dim { font-size: 11.5px !important; }
       .cart-item-price { font-size: 13.5px !important; }
       .cart-remove-btn { font-size: 12px !important; }
-      .cart-footer { padding: 14px 20px 22px !important; gap: 10px !important; }
-      .cart-total-label { font-size: 13.5px !important; }
+      .cart-frame-box { margin-top: 12px !important; padding-top: 12px !important; gap: 8px !important; }
+      .cart-footer { padding: 12px 18px max(16px, env(safe-area-inset-bottom)) !important; gap: 8px !important; }
+      .cart-total-label { font-size: 13px !important; }
       .cart-total-value { font-size: 18px !important; }
-      .cart-contact-btn { height: 46px !important; font-size: 14px !important; }
+      .cart-contact-btn { height: 44px !important; font-size: 14px !important; }
       .contact-input, .contact-textarea { font-size: 16px !important; padding: 10px 12px !important; }
       .contact-field label { font-size: 12.5px !important; }
       .contact-back-btn { font-size: 13px !important; }
-    }
-
-  
-    /* === v2.1 MOBİL ALT BUTON VE DİNAMİK YÜKSEKLİK DÜZELTMESİ === */
-    .gallery-viewport { height: auto !important; bottom: 0 !important; }
-    .cart-drawer, .builder-panel { top: 0 !important; bottom: 0 !important; height: auto !important; }
-    .cart-footer { padding-bottom: max(calc(20px * var(--ui-scale)), env(safe-area-inset-bottom)) !important; }
-    @media (max-width: 768px) {
-      .detail-overlay { top: 0 !important; bottom: 0 !important; height: auto !important; }
-      .cart-drawer { top: 0 !important; bottom: 0 !important; height: auto !important; }
-      .cart-footer { padding: 12px 18px max(16px, env(safe-area-inset-bottom)) !important; gap: 8px !important; }
-      .cart-contact-btn { height: 44px !important; }
     }
 
   </style>
@@ -790,9 +781,14 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;align-items:center;">
-          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.3 ▾</button>
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.4 ▾</button>
         </div>
         <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:175px;overflow-y:auto;">
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.4</div>
+          <ul style="padding-left:15px;margin:0 0 8px;">
+            <li>Telefonda gerçek görünür ekran yüksekliği (visualViewport) kilidiyle alttaki İletişime geç butonu tamamen görünür yapıldı.</li>
+            <li>Detay ve sepet pencereleri #detail / #cart URL durumuna bağlanarak telefon geri tuşu sorunu kalıcı çözüldü.</li>
+          </ul>
           <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.3</div>
           <ul style="padding-left:15px;margin:0 0 8px;">
             <li>Tarayıcı sekme başlığını Düzenle menüsünden değiştirme eklendi.</li>
@@ -1186,18 +1182,17 @@
     }
 
     function computeMetrics() {
-      state.viewportW = window.innerWidth; state.viewportH = window.innerHeight;
+      const vh = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
+      document.documentElement.style.setProperty('--app-h', vh + 'px');
+      state.viewportW = window.innerWidth; state.viewportH = vh;
       const isMobile = state.viewportW <= 768;
 
       if (isMobile) {
         let maxW = 320;
-        galleryData.artworks.forEach((a) => {
-          const bw = getArtworkBox(a).outerW;
-          if (bw > maxW) maxW = bw;
-        });
+        galleryData.artworks.forEach((a) => { const bw = getArtworkBox(a).outerW; if (bw > maxW) maxW = bw; });
         const mobScaleW = (state.viewportW * 0.76) / maxW;
-        const mobScaleH = (state.viewportH * 0.50) / 360;
-        state.scale = Math.max(0.58, Math.min(0.92, Math.min(mobScaleW, mobScaleH)));
+        const mobScaleH = (state.viewportH * 0.48) / 360;
+        state.scale = Math.max(0.56, Math.min(0.90, Math.min(mobScaleW, mobScaleH)));
       } else {
         state.scale = Math.max(0.72, Math.min(state.viewportW / BASE_REF.width, (state.viewportH / BASE_REF.height) * 1.12));
       }
@@ -1205,7 +1200,7 @@
       document.documentElement.style.setProperty('--ui-scale', state.scale.toFixed(4));
       applyShadowCssVars();
 
-      state.floorH = Math.round(Math.max(isMobile ? 54 : 66, state.viewportH * (isMobile ? 0.105 : 0.115)));
+      state.floorH = Math.round(Math.max(isMobile ? 52 : 66, state.viewportH * (isMobile ? 0.10 : 0.115)));
       state.wallH = state.viewportH - state.floorH;
 
       const gap = isMobile
@@ -1217,17 +1212,14 @@
       let cursorX = isMobile
         ? Math.max(26, Math.round((state.viewportW / state.scale - firstBox.outerW) / 2))
         : BASE_REF.startX;
-      let lastRightEdge = BASE_REF.width;
-      let lastOuterW = 260;
+      let lastRightEdge = BASE_REF.width, lastOuterW = 260;
 
       state.layoutMap.clear();
       galleryData.artworks.forEach((art) => {
         const box = getArtworkBox(art);
         state.layoutMap.set(art.id, { x: cursorX, ...box });
         lastOuterW = box.outerW;
-        lastRightEdge = isMobile
-          ? (cursorX + box.outerW)
-          : (cursorX + box.outerW + 18 + Math.round(47 * pScale));
+        lastRightEdge = isMobile ? (cursorX + box.outerW) : (cursorX + box.outerW + 18 + Math.round(47 * pScale));
         cursorX += box.outerW + gap;
       });
 
@@ -2377,7 +2369,15 @@
     })();
 
     
-    /* === v2.1: GECE/GÜNDÜZ AYRI GÖLGE + GERİ TUŞU + SÜRÜM NOTLARI === */
+    /* === v2.1 / v2.4: GERÇEK YÜKSEKLİK + AYRI GÖLGE + HASH GERİ TUŞU === */
+    function updateRealAppHeight() {
+      const vh = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
+      document.documentElement.style.setProperty('--app-h', vh + 'px');
+    }
+    updateRealAppHeight();
+    window.addEventListener('resize', updateRealAppHeight);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', updateRealAppHeight);
+
     function ensureThemeShadows() {
       const st = galleryData.settings;
       if (typeof st.lightShadowIntensity !== 'number') st.lightShadowIntensity = st.shadowIntensity ?? 100;
@@ -2422,88 +2422,65 @@
       if (dDir) dDir.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.dir === st.darkShadowDirection));
     }
 
-    (function bindV21Enhancements() {
+    (function bindV24Enhancements() {
       ensureThemeShadows();
       const g = (id) => document.getElementById(id);
       const _origPopulateGallery = populateGalleryControls;
-      populateGalleryControls = function() {
-        _origPopulateGallery();
-        syncV21ShadowControls();
-      };
+      populateGalleryControls = function() { _origPopulateGallery(); syncV21ShadowControls(); };
 
       const replaceFresh = (el) => {
         if (!el || !el.parentNode) return el;
-        const cl = el.cloneNode(true);
-        el.parentNode.replaceChild(cl, el);
-        return cl;
+        const cl = el.cloneNode(true); el.parentNode.replaceChild(cl, el); return cl;
       };
-
-      const lInt = replaceFresh(g('inputShadowIntensity'));
-      const lHard = replaceFresh(g('inputShadowHardness'));
-      const lDir = replaceFresh(g('shadowDirToggle'));
+      const lInt = replaceFresh(g('inputShadowIntensity')), lHard = replaceFresh(g('inputShadowHardness')), lDir = replaceFresh(g('shadowDirToggle'));
       const dInt = g('inputDarkShadowIntensity'), dHard = g('inputDarkShadowHardness'), dDir = g('darkShadowDirToggle');
 
-      if (lInt) lInt.addEventListener('input', (e) => {
-        const v = +e.target.value; galleryData.settings.lightShadowIntensity = v; g('valShadowIntensity').textContent = `${v}%`;
-        if (state.darkMode) setDarkMode(false); else applyShadowCssVars();
-        persistToStorage();
-      });
-      if (lHard) lHard.addEventListener('input', (e) => {
-        const v = +e.target.value; galleryData.settings.lightShadowHardness = v; g('valShadowHardness').textContent = `${v}%`;
-        if (state.darkMode) setDarkMode(false); else applyShadowCssVars();
-        persistToStorage();
-      });
-      if (lDir) lDir.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
-        galleryData.settings.lightShadowDirection = b.dataset.dir;
-        if (state.darkMode) setDarkMode(false); else applyShadowCssVars();
-        syncV21ShadowControls(); persistToStorage();
-      }));
-
-      if (dInt) dInt.addEventListener('input', (e) => {
-        const v = +e.target.value; galleryData.settings.darkShadowIntensity = v; g('valDarkShadowIntensity').textContent = `${v}%`;
-        if (!state.darkMode) setDarkMode(true); else applyShadowCssVars();
-        persistToStorage();
-      });
-      if (dHard) dHard.addEventListener('input', (e) => {
-        const v = +e.target.value; galleryData.settings.darkShadowHardness = v; g('valDarkShadowHardness').textContent = `${v}%`;
-        if (!state.darkMode) setDarkMode(true); else applyShadowCssVars();
-        persistToStorage();
-      });
-      if (dDir) dDir.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
-        galleryData.settings.darkShadowDirection = b.dataset.dir;
-        if (!state.darkMode) setDarkMode(true); else applyShadowCssVars();
-        syncV21ShadowControls(); persistToStorage();
-      }));
+      if (lInt) lInt.addEventListener('input', (e) => { const v = +e.target.value; galleryData.settings.lightShadowIntensity = v; g('valShadowIntensity').textContent = `${v}%`; if (state.darkMode) setDarkMode(false); else applyShadowCssVars(); persistToStorage(); });
+      if (lHard) lHard.addEventListener('input', (e) => { const v = +e.target.value; galleryData.settings.lightShadowHardness = v; g('valShadowHardness').textContent = `${v}%`; if (state.darkMode) setDarkMode(false); else applyShadowCssVars(); persistToStorage(); });
+      if (lDir) lDir.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { galleryData.settings.lightShadowDirection = b.dataset.dir; if (state.darkMode) setDarkMode(false); else applyShadowCssVars(); syncV21ShadowControls(); persistToStorage(); }));
+      if (dInt) dInt.addEventListener('input', (e) => { const v = +e.target.value; galleryData.settings.darkShadowIntensity = v; g('valDarkShadowIntensity').textContent = `${v}%`; if (!state.darkMode) setDarkMode(true); else applyShadowCssVars(); persistToStorage(); });
+      if (dHard) dHard.addEventListener('input', (e) => { const v = +e.target.value; galleryData.settings.darkShadowHardness = v; g('valDarkShadowHardness').textContent = `${v}%`; if (!state.darkMode) setDarkMode(true); else applyShadowCssVars(); persistToStorage(); });
+      if (dDir) dDir.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { galleryData.settings.darkShadowDirection = b.dataset.dir; if (!state.darkMode) setDarkMode(true); else applyShadowCssVars(); syncV21ShadowControls(); persistToStorage(); }));
 
       const verBtn = g('builderVersionTag'), chBox = g('versionChangelogBox');
-      if (verBtn && chBox) {
-        verBtn.addEventListener('click', () => {
-          chBox.style.display = chBox.style.display === 'block' ? 'none' : 'block';
-        });
-      }
+      if (verBtn && chBox) verBtn.addEventListener('click', () => { chBox.style.display = chBox.style.display === 'block' ? 'none' : 'block'; });
 
       let ignorePop = false;
       const _origOpenDetail = openDetailModal;
       openDetailModal = function(id) {
+        updateRealAppHeight();
         _origOpenDetail(id);
-        if (!(history.state && history.state.shopView === 'detail')) history.pushState({ shopView: 'detail' }, '');
+        if (window.location.hash !== '#detail') {
+          history.pushState({ shopView: 'detail' }, '', '#detail');
+        }
       };
+
       const _origCloseDetail = closeDetailModal;
       closeDetailModal = function(fromPop = false) {
         _origCloseDetail();
-        if (!fromPop && history.state && history.state.shopView === 'detail') { ignorePop = true; history.back(); }
+        if (!fromPop && (window.location.hash === '#detail' || (history.state && history.state.shopView === 'detail'))) {
+          ignorePop = true; history.back();
+        }
       };
+
       const _origOpenCart = openCartDrawer;
       openCartDrawer = function() {
+        updateRealAppHeight();
         const wasDetail = dom.detailOverlay.classList.contains('open');
         _origOpenCart();
-        if (wasDetail && history.state && history.state.shopView === 'detail') history.replaceState({ shopView: 'cart' }, '');
-        else if (!(history.state && history.state.shopView === 'cart')) history.pushState({ shopView: 'cart' }, '');
+        if (wasDetail) {
+          history.replaceState({ shopView: 'cart' }, '', '#cart');
+        } else if (window.location.hash !== '#cart') {
+          history.pushState({ shopView: 'cart' }, '', '#cart');
+        }
       };
+
       const _origCloseCart = closeCartDrawer;
       closeCartDrawer = function(fromPop = false) {
         _origCloseCart();
-        if (!fromPop && history.state && history.state.shopView === 'cart') { ignorePop = true; history.back(); }
+        if (!fromPop && (window.location.hash === '#cart' || (history.state && history.state.shopView === 'cart'))) {
+          ignorePop = true; history.back();
+        }
       };
 
       dom.detailCloseBtn.onclick = () => closeDetailModal(false);
@@ -2512,15 +2489,19 @@
       dom.cartBackdrop.onclick = () => closeCartDrawer(false);
       dom.cartNavBtn.onclick = () => openCartDrawer();
 
-      window.addEventListener('popstate', () => {
+      function handleBackNav() {
         if (ignorePop) { ignorePop = false; return; }
         if (dom.cartDrawer.classList.contains('open')) _origCloseCart();
         if (dom.detailOverlay.classList.contains('open')) _origCloseDetail();
+      }
+      window.addEventListener('popstate', handleBackNav);
+      window.addEventListener('hashchange', () => {
+        if (!window.location.hash || window.location.hash === '#top') handleBackNav();
       });
 
       applyShadowCssVars();
     })();
-
+    
     (function init() {
       const params = new URLSearchParams(window.location.search);
       if (DEFAULT_DATA.publishedMode && !params.has('edit')) dom.builderLauncherBtn.classList.add('is-hidden-published');
