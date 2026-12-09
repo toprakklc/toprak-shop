@@ -672,6 +672,7 @@
             <button type="button" class="text-action-btn" id="resetGalleryBtn">Sıfırla</button>
           </div>
         </div>
+        <div id="builderVersionTag" style="font-size:10.5px;color:#8d867e;letter-spacing:0.04em;text-align:right;">v1.1</div>
         <input type="file" id="importJsonInput" accept="application/json" hidden="">
       </div>
     </aside>
@@ -1893,7 +1894,7 @@
       dom.cartShippingNote.textContent = t('shippingNote');
 
       if (state.cartStep === 'sent') {
-        dom.cartHeadingText.textContent = t('contactHeading'); dom.cartFooter.style.display = 'none';
+        dom.cartHeadingText.textContent = t('contactHeading'); dom.cartDrawerCount.style.display = 'none'; dom.cartFooter.style.display = 'none';
         dom.cartBody.innerHTML = `
           <div class="contact-success-box">
             <span class="contact-success-dot"></span>
@@ -1904,7 +1905,7 @@
       }
 
       if (state.cartStep === 'form' && rows.length > 0) {
-        dom.cartHeadingText.textContent = t('contactHeading'); dom.cartFooter.style.display = 'block';
+        dom.cartHeadingText.textContent = t('contactHeading'); dom.cartDrawerCount.style.display = 'none'; dom.cartFooter.style.display = 'block';
         dom.cartShippingNote.style.display = 'block';
         dom.cartContactBtn.disabled = state.isSubmitting;
         dom.cartContactBtn.textContent = state.isSubmitting ? t('sending') : t('sendInquiry');
@@ -1920,7 +1921,7 @@
         return;
       }
 
-      state.cartStep = 'list'; dom.cartHeadingText.textContent = t('selectedWorks');
+      state.cartStep = 'list'; dom.cartHeadingText.textContent = t('selectedWorks'); dom.cartDrawerCount.style.display = '';
       dom.cartFooter.style.display = 'block'; dom.cartContactBtn.textContent = t('contactToBuy');
       if (rows.length === 0) {
         dom.cartBody.innerHTML = `<div class="cart-empty">${t('emptyCart')}</div>`;
