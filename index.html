@@ -852,13 +852,15 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;align-items:center;">
-          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.5 ▾</button>
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.6 ▾</button>
         </div>
         <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:185px;overflow-y:auto;">
-          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.5</div>
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.6</div>
           <ul style="padding-left:15px;margin:0 0 8px;">
-            <li>Masaüstü pencere gün ışığı ve gölgeleri, mobildeki gibi yumuşak ve bulanık (difüz) görünüme getirildi.</li>
+            <li>Pencere gün ışığı bulanıklığı Safari dahil tüm tarayıcılarda aynı yumuşaklıkta çalışacak şekilde canvas tabanlı bulanıklaştırma ile yenilendi.</li>
           </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.5</div>
+          <div style="color:#77716a;margin-bottom:6px;">Masaüstü pencere gün ışığı ve gölgeleri yumuşatıldı.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.4</div>
           <div style="color:#77716a;margin-bottom:6px;">Pencere gün ışığı orijinal sade haline (v2.7.1) geri döndürüldü; duvar-zemin birleşimindeki yapay koyu gölge şeridi temizlendi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.3</div>
@@ -1327,6 +1329,61 @@
       state.panX = Math.max(0, Math.min(state.maxPanX, state.panX));
     }
 
+    function blurCanvasSoft(srcCanvas, radiusPx) {
+      const w = srcCanvas.width, h = srcCanvas.height;
+      if (radiusPx <= 1 || w < 4 || h < 4) return srcCanvas;
+      // 2x ön ölçekleme + 3 geçişli ayrılabilir kutu bulanıklığı (Safari/Chrome/Firefox birebir pürüzsüz Gauss bulanıklığı)
+      const ds = 2;
+      const sw = Math.max(4, Math.round(w / ds)), sh = Math.max(4, Math.round(h / ds));
+      const r = Math.max(1, Math.round((radiusPx / ds) * 0.58));
+      const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+      const cx = c.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+      cx.drawImage(srcCanvas, 0, 0, sw, sh);
+      const img = cx.getImageData(0, 0, sw, sh), src = img.data;
+      const tmp = new Uint8ClampedArray(src.length);
+      const div = 2 * r + 1;
+      for (let pass = 0; pass < 3; pass++) {
+        // Yatay geçiş
+        for (let y = 0; y < sh; y++) {
+          const row = y * sw * 4;
+          let sr = 0, sg = 0, sb = 0, sa = 0;
+          for (let x = -r; x <= r; x++) {
+            const idx = row + Math.max(0, Math.min(sw - 1, x)) * 4;
+            sr += src[idx]; sg += src[idx + 1]; sb += src[idx + 2]; sa += src[idx + 3];
+          }
+          for (let x = 0; x < sw; x++) {
+            const outIdx = row + x * 4;
+            tmp[outIdx] = sr / div; tmp[outIdx + 1] = sg / div; tmp[outIdx + 2] = sb / div; tmp[outIdx + 3] = sa / div;
+            const addIdx = row + Math.min(sw - 1, x + r + 1) * 4;
+            const subIdx = row + Math.max(0, x - r) * 4;
+            sr += src[addIdx] - src[subIdx]; sg += src[addIdx + 1] - src[subIdx + 1];
+            sb += src[addIdx + 2] - src[subIdx + 2]; sa += src[addIdx + 3] - src[subIdx + 3];
+          }
+        }
+        // Dikey geçiş
+        for (let x = 0; x < sw; x++) {
+          let sr = 0, sg = 0, sb = 0, sa = 0;
+          for (let y = -r; y <= r; y++) {
+            const idx = (Math.max(0, Math.min(sh - 1, y)) * sw + x) * 4;
+            sr += tmp[idx]; sg += tmp[idx + 1]; sb += tmp[idx + 2]; sa += tmp[idx + 3];
+          }
+          for (let y = 0; y < sh; y++) {
+            const outIdx = (y * sw + x) * 4;
+            src[outIdx] = sr / div; src[outIdx + 1] = sg / div; src[outIdx + 2] = sb / div; src[outIdx + 3] = sa / div;
+            const addIdx = (Math.min(sh - 1, y + r + 1) * sw + x) * 4;
+            const subIdx = (Math.max(0, y - r) * sw + x) * 4;
+            sr += tmp[addIdx] - tmp[subIdx]; sg += tmp[addIdx + 1] - tmp[subIdx + 1];
+            sb += tmp[addIdx + 2] - tmp[subIdx + 2]; sa += tmp[addIdx + 3] - tmp[subIdx + 3];
+          }
+        }
+      }
+      cx.putImageData(img, 0, 0);
+      const out = document.createElement('canvas'); out.width = w; out.height = h;
+      const octx = out.getContext('2d'); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
+      octx.drawImage(c, 0, 0, w, h);
+      return out;
+    }
+
     function getWindowLightGeometry() {
       const s = state.scale, wallH = state.wallH, topLeftY = wallH * 0.18, slope = 0.56;
       return {
@@ -1496,27 +1553,29 @@
       if (sunFactor > 0.01) {
         const mc = document.createElement('canvas'); mc.width = lightW; mc.height = wallH;
         const mctx = mc.getContext('2d');
-        mctx.save(); mctx.filter = `blur(${Math.max(10, Math.round(16 * s))}px)`;
+        mctx.save();
         mctx.beginPath(); mctx.moveTo(-40, geo.topLeftY - 22); mctx.lineTo(geo.rightEdgeAtFloor + 12, wallH + 36); mctx.lineTo(-40, wallH + 36); mctx.closePath();
         const sg = mctx.createLinearGradient(0, geo.topLeftY, geo.rightEdgeAtFloor, wallH);
         sg.addColorStop(0, 'rgba(255,251,245,0.94)'); sg.addColorStop(0.38, 'rgba(255,249,240,0.80)'); sg.addColorStop(0.78, 'rgba(255,245,232,0.62)'); sg.addColorStop(1, 'rgba(255,242,224,0.44)');
         mctx.fillStyle = sg; mctx.fill(); mctx.restore();
 
         mctx.save(); mctx.globalCompositeOperation = 'destination-out';
-        mctx.filter = `blur(${Math.max(9, Math.round(14 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.90)'; mctx.fillRect(geo.vMullion1X, -40, geo.vMullionW1, wallH + 80);
-        mctx.filter = `blur(${Math.max(12, Math.round(19 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.82)'; mctx.fillRect(geo.vMullion2X, -40, geo.vMullionW2, wallH + 80);
-        mctx.filter = `blur(${Math.max(10, Math.round(16 * s))}px)`; mctx.strokeStyle = 'rgba(0,0,0,0.86)'; mctx.lineWidth = Math.round(15 * s);
+        mctx.fillStyle = 'rgba(0,0,0,0.90)'; mctx.fillRect(geo.vMullion1X, -40, geo.vMullionW1, wallH + 80);
+        mctx.fillStyle = 'rgba(0,0,0,0.82)'; mctx.fillRect(geo.vMullion2X, -40, geo.vMullionW2, wallH + 80);
+        mctx.strokeStyle = 'rgba(0,0,0,0.86)'; mctx.lineWidth = Math.round(15 * s);
         mctx.beginPath(); mctx.moveTo(-40, geo.hBar1StartY - 40 * geo.slope); mctx.lineTo(lightW + 40, geo.hBar1StartY + (lightW + 40) * geo.slope); mctx.stroke();
-        mctx.filter = `blur(${Math.max(12, Math.round(20 * s))}px)`; mctx.strokeStyle = 'rgba(0,0,0,0.76)'; mctx.lineWidth = Math.round(14 * s);
+        mctx.strokeStyle = 'rgba(0,0,0,0.76)'; mctx.lineWidth = Math.round(14 * s);
         mctx.beginPath(); mctx.moveTo(-40, geo.hBar2StartY - 40 * geo.slope); mctx.lineTo(lightW + 40, geo.hBar2StartY + (lightW + 40) * geo.slope); mctx.stroke();
         mctx.restore();
 
+        // Safari dahil tüm tarayıcılarda garantili yumuşak gün ışığı bulanıklığı
+        const blurredWall = blurCanvasSoft(mc, Math.max(14, Math.round(20 * s)));
         const mul = state.darkMode ? 0.68 : 1.0;
         ctx.save();
-        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.75, 0.48 * sunFactor * mul); ctx.drawImage(mc, 0, 0);
-        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.8, 0.56 * sunFactor * mul); ctx.drawImage(mc, 0, 0);
+        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.75, 0.48 * sunFactor * mul); ctx.drawImage(blurredWall, 0, 0);
+        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.8, 0.56 * sunFactor * mul); ctx.drawImage(blurredWall, 0, 0);
         ctx.restore();
-        sctx.globalAlpha = Math.min(1, sunFactor * mul); sctx.drawImage(mc, 0, 0);
+        sctx.globalAlpha = Math.min(1, sunFactor * mul); sctx.drawImage(blurredWall, 0, 0);
       }
 
       const grainAmt = (wallTex === 'smooth' || wallTex === 'venetian') ? 0.018 : (wallTex === 'stucco' || wallTex === 'concrete' || wallTex === 'limestone' || wallTex === 'travertine' || wallTex === 'brick') ? 0.082 : 0.045;
@@ -1724,25 +1783,26 @@
         const shear = Math.round(H * 1.42), floorSunW = Math.min(W, geo.rightEdgeAtFloor + shear + Math.round(190 * s));
         const fl = document.createElement('canvas'); fl.width = floorSunW; fl.height = H;
         const flctx = fl.getContext('2d');
-        flctx.save(); flctx.filter = `blur(${Math.max(10, Math.round(16 * s))}px)`;
+        flctx.save();
         flctx.beginPath(); flctx.moveTo(-40, -18); flctx.lineTo(geo.rightEdgeAtFloor, -18); flctx.lineTo(geo.rightEdgeAtFloor + shear, H + 22); flctx.lineTo(-40 + shear * 0.18, H + 22); flctx.closePath();
         const sg = flctx.createLinearGradient(0, 0, geo.rightEdgeAtFloor * 0.85 + shear * 0.5, H);
         sg.addColorStop(0, 'rgba(255,248,236,0.84)'); sg.addColorStop(0.55, 'rgba(246,238,224,0.62)'); sg.addColorStop(1, 'rgba(235,226,212,0.36)');
         flctx.fillStyle = sg; flctx.fill(); flctx.restore();
 
         flctx.save(); flctx.globalCompositeOperation = 'destination-out';
-        flctx.filter = `blur(${Math.max(9, Math.round(14 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.88)';
+        flctx.fillStyle = 'rgba(0,0,0,0.88)';
         flctx.beginPath(); flctx.moveTo(geo.vMullion1X, -18); flctx.lineTo(geo.vMullion1X + geo.vMullionW1, -18); flctx.lineTo(geo.vMullion1X + geo.vMullionW1 + shear, H + 22); flctx.lineTo(geo.vMullion1X + shear, H + 22); flctx.closePath(); flctx.fill();
-        flctx.filter = `blur(${Math.max(12, Math.round(19 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.80)';
+        flctx.fillStyle = 'rgba(0,0,0,0.80)';
         flctx.beginPath(); flctx.moveTo(geo.vMullion2X, -18); flctx.lineTo(geo.vMullion2X + geo.vMullionW2, -18); flctx.lineTo(geo.vMullion2X + geo.vMullionW2 + shear, H + 22); flctx.lineTo(geo.vMullion2X + shear, H + 22); flctx.closePath(); flctx.fill();
-        flctx.filter = `blur(${Math.max(10, Math.round(16 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.70)';
+        flctx.fillStyle = 'rgba(0,0,0,0.70)';
         flctx.fillRect(-40, Math.round(H * 0.48), floorSunW + 80, Math.round(9 * s));
         flctx.restore();
 
+        const blurredFloor = blurCanvasSoft(fl, Math.max(9, Math.round(13 * s)));
         const mul = (state.darkMode ? 0.62 : 1.0) * ((floorTex === 'polished' || floorTex === 'marble') ? 1.25 : 1.0);
         ctx.save();
-        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.65, 0.32 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
-        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.75, 0.50 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.65, 0.32 * sunFactor * mul); ctx.drawImage(blurredFloor, 0, 0);
+        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.75, 0.50 * sunFactor * mul); ctx.drawImage(blurredFloor, 0, 0);
         ctx.restore();
       }
 
