@@ -551,74 +551,6 @@
       .floor-copyright.pos-fixed-left { left: 14px !important; bottom: 14px !important; }
     }
 
-    /* === v2.8: BASKI, KARGO & İLETİŞİM BİLGİ PENCERESİ === */
-    .info-overlay {
-      position: fixed; inset: 0; z-index: 88;
-      display: flex; align-items: center; justify-content: center;
-      padding: calc(24px * var(--ui-scale));
-      background: rgba(218, 212, 204, 0.78);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-    body.dark-mode .info-overlay { background: rgba(16, 15, 14, 0.82); }
-    .info-overlay.open { opacity: 1; pointer-events: auto; }
-    .info-card {
-      width: min(560px, 100%); max-height: min(82vh, calc(var(--app-h, 100dvh) - 48px));
-      overflow-y: auto; overscroll-behavior: contain;
-      background: #f5f3ef; color: #1f1c19;
-      border: 1px solid rgba(40, 37, 34, 0.12);
-      box-shadow: 0 22px 54px rgba(20, 16, 12, 0.22);
-      padding: calc(28px * var(--ui-scale)) calc(32px * var(--ui-scale)) calc(30px * var(--ui-scale));
-      transform: translateY(10px) scale(0.985);
-      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
-      user-select: text; -webkit-user-select: text;
-    }
-    body.dark-mode .info-card {
-      background: #1d1c1b; color: #ece7df;
-      border-color: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-    }
-    .info-overlay.open .info-card { transform: translateY(0) scale(1); }
-    .info-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: calc(16px * var(--ui-scale));
-      margin-bottom: calc(18px * var(--ui-scale));
-      border-bottom: 1px solid rgba(40, 37, 34, 0.12);
-    }
-    body.dark-mode .info-header { border-bottom-color: rgba(255, 255, 255, 0.1); }
-    .info-title { font-size: calc(20px * var(--ui-scale)); font-weight: 400; letter-spacing: 0.01em; }
-    .info-close {
-      background: none; border: none; width: calc(34px * var(--ui-scale)); height: calc(34px * var(--ui-scale));
-      display: flex; align-items: center; justify-content: center;
-      color: currentColor; opacity: 0.72; cursor: pointer; transition: opacity 0.2s;
-    }
-    .info-close:hover { opacity: 1; }
-    .info-close svg { width: calc(20px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); }
-    .info-sections { display: flex; flex-direction: column; gap: calc(18px * var(--ui-scale)); }
-    .info-section { padding-bottom: calc(16px * var(--ui-scale)); border-bottom: 1px solid rgba(40, 37, 34, 0.08); }
-    .info-section:last-child { padding-bottom: 0; border-bottom: none; }
-    body.dark-mode .info-section { border-bottom-color: rgba(255, 255, 255, 0.08); }
-    .info-section-title {
-      font-size: calc(12px * var(--ui-scale)); font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: #6b645c; margin-bottom: calc(6px * var(--ui-scale));
-    }
-    body.dark-mode .info-section-title { color: #a39c92; }
-    .info-section-text { font-size: calc(14px * var(--ui-scale)); line-height: 1.62; color: #312d29; }
-    body.dark-mode .info-section-text { color: #dcd6cd; }
-    .info-mail-link {
-      display: inline-block; margin-top: calc(8px * var(--ui-scale));
-      font-size: calc(14px * var(--ui-scale)); color: inherit;
-      text-decoration: underline; text-underline-offset: 4px; opacity: 0.88;
-      transition: opacity 0.2s;
-    }
-    .info-mail-link:hover { opacity: 1; }
-    @media (max-width: 768px) {
-      .info-overlay { padding: 16px; }
-      .info-card { padding: 22px 20px max(24px, env(safe-area-inset-bottom)); }
-    }
-
   </style>
 </head>
 <body style="background-color: rgb(216, 210, 202);" class="">
@@ -630,7 +562,6 @@
         <span class="brand-sub" id="brandSubEl">Shop</span>
       </a>
       <div class="top-right-controls">
-        <button type="button" class="utility-icon-btn" id="infoToggleBtn" aria-haspopup="dialog" aria-label="Baskı ve kargo bilgileri">Bilgi</button>
         <button type="button" class="utility-icon-btn" id="langToggleBtn" aria-label="Change language">EN</button>
         <button type="button" class="utility-icon-btn" id="themeToggleBtn" aria-label="Tema değiştir">
           <svg class="theme-icon-svg" id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
@@ -912,15 +843,15 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;align-items:center;">
-          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8 ▾</button>
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.1 ▾</button>
         </div>
         <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:185px;overflow-y:auto;">
-          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8</div>
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.1</div>
           <ul style="padding-left:15px;margin:0 0 8px;">
-            <li>8 eser görseli ayrı sıkıştırılmış WebP dosyalarına (images/) ayrıldı ve lazy-loading eklendi.</li>
-            <li>Üst menüye TR/EN ve gece/gündüz uyumlu Baskı, Kargo &amp; İletişim (Bilgi) penceresi eklendi.</li>
-            <li>İngilizce moddaki erişilebilirlik etiketleri (aria-label) dile uyumlu hale getirildi.</li>
+            <li>Üst menüdeki Bilgi butonu ve bilgi penceresi kaldırıldı.</li>
           </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8</div>
+          <div style="color:#77716a;margin-bottom:6px;">8 eser görseli ayrı sıkıştırılmış WebP dosyalarına (images/) ayrıldı, lazy-loading ve İngilizce erişilebilirlik etiketleri eklendi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.7.1</div>
           <div style="color:#77716a;margin-bottom:6px;">Masaüstü eser detay penceresindeki grid ayırıcı (detail-divider) geri yüklendi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.7</div>
@@ -1020,37 +951,6 @@
       </button>
       <img id="framelessImg" src="" alt="" />
     </div>
-
-    <!-- Baskı, Kargo & İletişim Bilgi Penceresi -->
-    <div class="info-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" aria-hidden="true" inert>
-      <div class="info-card">
-        <div class="info-header">
-          <h2 class="info-title" id="infoModalTitle">Baskı, Kargo &amp; İletişim</h2>
-          <button type="button" class="info-close" id="infoCloseBtn" aria-label="Kapat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
-          </button>
-        </div>
-        <div class="info-sections">
-          <div class="info-section">
-            <h3 class="info-section-title" id="infoPapersTitle">Baskı &amp; Kâğıtlar</h3>
-            <p class="info-section-text" id="infoPapersText"></p>
-          </div>
-          <div class="info-section">
-            <h3 class="info-section-title" id="infoFramingTitle">Çerçeve &amp; Cam</h3>
-            <p class="info-section-text" id="infoFramingText"></p>
-          </div>
-          <div class="info-section">
-            <h3 class="info-section-title" id="infoShippingTitle">Sipariş &amp; Kargo</h3>
-            <p class="info-section-text" id="infoShippingText"></p>
-          </div>
-          <div class="info-section">
-            <h3 class="info-section-title" id="infoContactTitle">İletişim</h3>
-            <p class="info-section-text" id="infoContactText"></p>
-            <a class="info-mail-link" id="infoMailLink" href="mailto:topraktokilic@gmail.com">topraktokilic@gmail.com</a>
-          </div>
-        </div>
-      </div>
-    </div>
   </main>
 
   <script>
@@ -1083,16 +983,6 @@
         formError: 'Lütfen e-posta, adres ve cep numaranızı eksiksiz girin.',
         successMsg: 'Mesajınız iletildi! Birkaç gün içinde sizinle iletişime geçeceğiz.',
         localMailFallback: 'Yerel dosya (file://) üzerinden doğrudan mail gönderimi engellendiği için e-posta uygulamanızla göndermek isterseniz buraya tıklayın.',
-        infoBtn: 'Bilgi', infoBtnAria: 'Baskı, kargo ve iletişim bilgileri',
-        infoTitle: 'Baskı, Kargo & İletişim',
-        infoPapersTitle: 'Baskı & Kâğıtlar',
-        infoPapersText: 'Sınırlı edisyon eserler belirtilen adetlerle sınırlıdır ve arşivsel Fine Art kâğıtlara (Hahnemühle & Canson) basılır. Açık edisyon eserlerde %100 pamuk, 100 yıl dayanımlı Fine Art veya Standart Baskı Kâğıdı seçenekleri sunulur.',
-        infoFramingTitle: 'Çerçeve & Cam',
-        infoFramingText: 'Seçtiğiniz eserler için çerçeveli veya çerçevesiz, camlı veya camsız tercihinizi sepet üzerinden belirtebilirsiniz. Çerçeve fiyatları seçilen ölçüye göre tarafınıza iletilir.',
-        infoShippingTitle: 'Sipariş & Kargo',
-        infoShippingText: 'Beğendiğiniz eserleri sepete ekleyip talep formunu gönderdiğinizde birkaç gün içinde doğrudan sizinle iletişime geçilir. Kargo ücreti alıcıya aittir ve onay aşamasında paylaşılır.',
-        infoContactTitle: 'İletişim',
-        infoContactText: 'Özel boyut, çerçeve veya sergi talepleri için doğrudan e-posta gönderebilirsiniz:',
         ariaTheme: 'Tema değiştir', ariaCart: 'Sepet', ariaClose: 'Kapat',
         ariaPanLeft: 'Sola git', ariaPanRight: 'Sağa git', ariaFrameless: 'Çerçevesiz önizleme'
       },
@@ -1118,16 +1008,6 @@
         formError: 'Please fill in your email, address, and mobile phone number.',
         successMsg: 'Your message has been sent! We will get in touch with you within a few days.',
         localMailFallback: 'Click here to send directly via your email app if testing locally (file://).',
-        infoBtn: 'Info', infoBtnAria: 'Print, shipping, and contact information',
-        infoTitle: 'Prints, Shipping & Contact',
-        infoPapersTitle: 'Prints & Papers',
-        infoPapersText: 'Limited-edition works are produced in strictly numbered runs on archival Fine Art papers (Hahnemühle & Canson). Open-edition works are available on 100% cotton Fine Art paper (100+ year archival rating) or Standard Print Paper.',
-        infoFramingTitle: 'Framing & Glass',
-        infoFramingText: 'You can specify framed or unframed—and with or without glass—directly in the cart. Frame pricing is shared based on your selected dimensions.',
-        infoShippingTitle: 'Ordering & Shipping',
-        infoShippingText: 'Add the works you would like to your cart and submit the inquiry form—we will get back to you within a few days. Shipping is paid by the buyer and confirmed prior to dispatch.',
-        infoContactTitle: 'Contact',
-        infoContactText: 'For custom sizes, framing questions, or exhibition inquiries, feel free to email directly:',
         ariaTheme: 'Toggle theme', ariaCart: 'Cart', ariaClose: 'Close',
         ariaPanLeft: 'Pan left', ariaPanRight: 'Pan right', ariaFrameless: 'Frameless preview'
       }
@@ -1232,23 +1112,12 @@
 
     function applyLanguageUI() {
       dom.langToggleBtn.textContent = t('langBtn');
-      const infoBtn = document.getElementById('infoToggleBtn');
-      if (infoBtn) { infoBtn.textContent = t('infoBtn'); infoBtn.setAttribute('aria-label', t('infoBtnAria')); }
-      const infoMap = [
-        ['infoModalTitle', 'infoTitle'], ['infoPapersTitle', 'infoPapersTitle'], ['infoPapersText', 'infoPapersText'],
-        ['infoFramingTitle', 'infoFramingTitle'], ['infoFramingText', 'infoFramingText'],
-        ['infoShippingTitle', 'infoShippingTitle'], ['infoShippingText', 'infoShippingText'],
-        ['infoContactTitle', 'infoContactTitle'], ['infoContactText', 'infoContactText']
-      ];
-      infoMap.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t(key); });
-      const infoMail = document.getElementById('infoMailLink');
-      if (infoMail) { infoMail.href = `mailto:${OWNER_EMAIL}`; infoMail.textContent = OWNER_EMAIL; }
       if (dom.themeToggleBtn) dom.themeToggleBtn.setAttribute('aria-label', t('ariaTheme'));
       if (dom.cartNavBtn) dom.cartNavBtn.setAttribute('aria-label', t('ariaCart'));
       if (dom.cartDrawer) dom.cartDrawer.setAttribute('aria-label', t('ariaCart'));
       if (dom.panLeftBtn) dom.panLeftBtn.setAttribute('aria-label', t('ariaPanLeft'));
       if (dom.panRightBtn) dom.panRightBtn.setAttribute('aria-label', t('ariaPanRight'));
-      ['detailCloseBtn', 'cartCloseBtn', 'framelessCloseBtn', 'infoCloseBtn'].forEach((id) => {
+      ['detailCloseBtn', 'cartCloseBtn', 'framelessCloseBtn'].forEach((id) => {
         const el = document.getElementById(id); if (el) el.setAttribute('aria-label', t('ariaClose'));
       });
       const fOv = document.getElementById('framelessOverlay');
@@ -1947,8 +1816,8 @@
       const clone = document.documentElement.cloneNode(true);
       clone.querySelector('body').classList.remove('builder-open', 'dark-mode');
       ['#artworksLayer', '#artworkThumbsStrip', '#sizeOptionsEditorList', '#detailArtworkStage'].forEach((s) => { const el = clone.querySelector(s); if (el) el.innerHTML = ''; });
-      ['#detailOverlay', '#cartBackdrop', '#cartDrawer', '#framelessOverlay', '#infoOverlay'].forEach((s) => { const el = clone.querySelector(s); if (el) el.classList.remove('open'); });
-      ['#builderPanel', '#cartDrawer', '#infoOverlay'].forEach((s) => { const el = clone.querySelector(s); if (el) { el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', ''); } });
+      ['#detailOverlay', '#cartBackdrop', '#cartDrawer', '#framelessOverlay'].forEach((s) => { const el = clone.querySelector(s); if (el) el.classList.remove('open'); });
+      ['#builderPanel', '#cartDrawer'].forEach((s) => { const el = clone.querySelector(s); if (el) { el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', ''); } });
       const fi = clone.querySelector('#framelessImg'); if (fi) { fi.setAttribute('src', ''); fi.setAttribute('alt', ''); }
       const cb = clone.querySelector('#cartNavBtn'); if (cb) cb.classList.remove('is-bouncing');
       const wc = clone.querySelector('#galleryWorld'); if (wc) wc.removeAttribute('style');
@@ -2902,40 +2771,6 @@
       applySignatureStyles();
     })();
     
-    function openInfoModal() {
-      const hadOverlay = dom.detailOverlay.classList.contains('open') || dom.cartDrawer.classList.contains('open');
-      closeDetailModal(true); closeCartDrawer(true); closeBuilder();
-      const ov = document.getElementById('infoOverlay');
-      if (!ov) return;
-      ov.classList.add('open');
-      ov.removeAttribute('inert');
-      ov.setAttribute('aria-hidden', 'false');
-      if (hadOverlay) history.replaceState({ shopView: 'info' }, '', '#info');
-      else if (window.location.hash !== '#info') history.pushState({ shopView: 'info' }, '', '#info');
-    }
-    function closeInfoModal(fromPop = false) {
-      const ov = document.getElementById('infoOverlay');
-      if (!ov || !ov.classList.contains('open')) return;
-      ov.classList.remove('open');
-      ov.setAttribute('inert', '');
-      ov.setAttribute('aria-hidden', 'true');
-      if (!fromPop && window.location.hash === '#info') history.back();
-    }
-    (function bindInfoModal() {
-      const btn = document.getElementById('infoToggleBtn');
-      const ov = document.getElementById('infoOverlay');
-      const cl = document.getElementById('infoCloseBtn');
-      if (btn) btn.addEventListener('click', () => { ov && ov.classList.contains('open') ? closeInfoModal(false) : openInfoModal(); });
-      if (cl) cl.addEventListener('click', () => closeInfoModal(false));
-      if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeInfoModal(false); });
-      window.addEventListener('popstate', () => {
-        if (ov && ov.classList.contains('open') && window.location.hash !== '#info') closeInfoModal(true);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && ov && ov.classList.contains('open')) { e.stopImmediatePropagation(); closeInfoModal(false); }
-      }, true);
-    })();
-
     (function init() {
       const params = new URLSearchParams(window.location.search);
       if (DEFAULT_DATA.publishedMode && !params.has('edit')) dom.builderLauncherBtn.classList.add('is-hidden-published');
