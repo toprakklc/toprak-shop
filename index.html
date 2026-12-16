@@ -852,13 +852,15 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;align-items:center;">
-          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.3 ▾</button>
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.4 ▾</button>
         </div>
         <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:185px;overflow-y:auto;">
-          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.3</div>
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.4</div>
           <ul style="padding-left:15px;margin:0 0 8px;">
-            <li>Zemindeki pencere ışığı gerçek 3B perspektif açısıyla (çaprazlaşan pencere kareleri ve yumuşak gün ışığı geçişiyle) yeniden oluşturuldu.</li>
+            <li>Pencere gün ışığı orijinal sade haline (v2.7.1) geri döndürüldü; duvar-zemin birleşimindeki yapay koyu gölge şeridi temizlendi.</li>
           </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.3</div>
+          <div style="color:#77716a;margin-bottom:6px;">Zemindeki pencere ışığı 3B perspektif denemesi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.2</div>
           <div style="color:#77716a;margin-bottom:6px;">Fotoğraf koruması, duvar-zemin birleşimi, sepet alt boşlukları ve 8 yeni duvar/zemin dokusu eklendi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.1</div>
@@ -1325,15 +1327,11 @@
 
     function getWindowLightGeometry() {
       const s = state.scale, wallH = state.wallH, topLeftY = wallH * 0.18, slope = 0.56;
-      const hBar1StartY = wallH * 0.42, hBar2StartY = wallH * 0.72;
       return {
-        topLeftY, slope,
-        rightEdgeAtFloor: (wallH - topLeftY) / slope,
+        topLeftY, slope, rightEdgeAtFloor: Math.round((wallH - topLeftY) / slope),
         vMullion1X: Math.round(258 * s), vMullion2X: Math.round(612 * s),
         vMullionW1: Math.round(26 * s), vMullionW2: Math.round(16 * s),
-        hBar1StartY, hBar2StartY,
-        hBar1FloorX: (wallH - hBar1StartY) / slope,
-        hBar2FloorX: (wallH - hBar2StartY) / slope
+        hBar1StartY: wallH * 0.42, hBar2StartY: wallH * 0.72
       };
     }
 
@@ -1489,31 +1487,26 @@
         });
       }
 
-      const lightW = Math.min(W, Math.ceil(geo.rightEdgeAtFloor + 160 * s));
+      const lightW = Math.min(W, geo.rightEdgeAtFloor + Math.round(140 * s));
       dom.sunOverlayCanvas.width = lightW; dom.sunOverlayCanvas.height = wallH;
       const sctx = dom.sunOverlayCanvas.getContext('2d'); sctx.clearRect(0, 0, lightW, wallH);
 
       if (sunFactor > 0.01) {
-        const pad = 28;
         const mc = document.createElement('canvas'); mc.width = lightW; mc.height = wallH;
         const mctx = mc.getContext('2d');
         mctx.save(); mctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`;
-        mctx.beginPath();
-        mctx.moveTo(-pad, geo.topLeftY - pad * geo.slope);
-        mctx.lineTo(geo.rightEdgeAtFloor + pad / geo.slope, wallH + pad);
-        mctx.lineTo(-pad, wallH + pad);
-        mctx.closePath();
+        mctx.beginPath(); mctx.moveTo(-20, geo.topLeftY - 12); mctx.lineTo(geo.rightEdgeAtFloor, wallH + 14); mctx.lineTo(-20, wallH + 14); mctx.closePath();
         const sg = mctx.createLinearGradient(0, geo.topLeftY, geo.rightEdgeAtFloor, wallH);
-        sg.addColorStop(0, 'rgba(255,251,245,0.94)'); sg.addColorStop(0.38, 'rgba(255,249,240,0.80)'); sg.addColorStop(0.78, 'rgba(255,245,232,0.62)'); sg.addColorStop(1, 'rgba(255,242,224,0.48)');
+        sg.addColorStop(0, 'rgba(255,251,245,0.94)'); sg.addColorStop(0.38, 'rgba(255,249,240,0.80)'); sg.addColorStop(0.78, 'rgba(255,245,232,0.62)'); sg.addColorStop(1, 'rgba(255,242,224,0.44)');
         mctx.fillStyle = sg; mctx.fill(); mctx.restore();
 
         mctx.save(); mctx.globalCompositeOperation = 'destination-out';
-        mctx.filter = `blur(${Math.max(2.5, Math.round(4.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.92)'; mctx.fillRect(geo.vMullion1X, -pad, geo.vMullionW1, wallH + pad * 2);
-        mctx.filter = `blur(${Math.max(4, Math.round(7.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.84)'; mctx.fillRect(geo.vMullion2X, -pad, geo.vMullionW2, wallH + pad * 2);
+        mctx.filter = `blur(${Math.max(2.5, Math.round(4.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.92)'; mctx.fillRect(geo.vMullion1X, 0, geo.vMullionW1, wallH + 20);
+        mctx.filter = `blur(${Math.max(4, Math.round(7.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.84)'; mctx.fillRect(geo.vMullion2X, 0, geo.vMullionW2, wallH + 20);
         mctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`; mctx.strokeStyle = 'rgba(0,0,0,0.88)'; mctx.lineWidth = Math.round(14 * s);
-        mctx.beginPath(); mctx.moveTo(-pad, geo.hBar1StartY - pad * geo.slope); mctx.lineTo(lightW + pad, geo.hBar1StartY + (lightW + pad) * geo.slope); mctx.stroke();
+        mctx.beginPath(); mctx.moveTo(-20, geo.hBar1StartY - 20 * geo.slope); mctx.lineTo(lightW, geo.hBar1StartY + lightW * geo.slope); mctx.stroke();
         mctx.filter = `blur(${Math.max(4.5, Math.round(8 * s))}px)`; mctx.strokeStyle = 'rgba(0,0,0,0.78)'; mctx.lineWidth = Math.round(13 * s);
-        mctx.beginPath(); mctx.moveTo(-pad, geo.hBar2StartY - pad * geo.slope); mctx.lineTo(lightW + pad, geo.hBar2StartY + (lightW + pad) * geo.slope); mctx.stroke();
+        mctx.beginPath(); mctx.moveTo(-20, geo.hBar2StartY - 20 * geo.slope); mctx.lineTo(lightW, geo.hBar2StartY + lightW * geo.slope); mctx.stroke();
         mctx.restore();
 
         const mul = state.darkMode ? 0.68 : 1.0;
@@ -1726,63 +1719,28 @@
       ctx.fillStyle = ao; ctx.fillRect(0, 0, W, aoH);
 
       if (sunFactor > 0.01) {
-        // Gerçek 3B tek kaçış noktalı perspektif pencere ışığı:
-        // - Yatay pencere kenarı ve yatay kayıtlar (Z eksenine paralel) zeminde kaçış noktasından dışa doğru perspektifle açılır
-        // - Dikey kayıtlar zeminde sol pencereye doğru (aşağı-sola) kırılarak gerçek pencere karelerini oluşturur
-        const vpX = 520 * s, depthRef = Math.max(120, state.wallH * 0.42), pad = 28;
-        const xPersp = (xSeam, y) => vpX + (xSeam - vpX) * (1 + y / depthRef);
-        const mullionSlopeX = -1.45; // sol duvardaki pencereye doğru doğal kırılım
-        const xMullion = (xSeam, y) => xSeam + y * mullionSlopeX;
-
-        const floorSunW = Math.min(W, Math.ceil(xPersp(geo.rightEdgeAtFloor, H + pad) + 140 * s));
+        const shear = Math.round(H * 1.42), floorSunW = Math.min(W, geo.rightEdgeAtFloor + shear + Math.round(140 * s));
         const fl = document.createElement('canvas'); fl.width = floorSunW; fl.height = H;
         const flctx = fl.getContext('2d');
-
-        flctx.save(); flctx.filter = `blur(${Math.max(4, Math.round(7 * s))}px)`;
-        flctx.beginPath();
-        flctx.moveTo(-40, -pad);
-        flctx.lineTo(xPersp(geo.rightEdgeAtFloor, -pad), -pad);
-        flctx.lineTo(xPersp(geo.rightEdgeAtFloor, H + pad), H + pad);
-        flctx.lineTo(-40, H + pad);
-        flctx.closePath();
-        const sg = flctx.createLinearGradient(0, 0, xPersp(geo.rightEdgeAtFloor, H * 0.5), H);
-        sg.addColorStop(0, 'rgba(255,249,240,0.82)'); sg.addColorStop(0.55, 'rgba(248,241,230,0.58)'); sg.addColorStop(1, 'rgba(238,230,218,0.34)');
+        flctx.save(); flctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`;
+        flctx.beginPath(); flctx.moveTo(-20, 0); flctx.lineTo(geo.rightEdgeAtFloor, 0); flctx.lineTo(geo.rightEdgeAtFloor + shear, H + 4); flctx.lineTo(-20 + shear * 0.18, H + 4); flctx.closePath();
+        const sg = flctx.createLinearGradient(0, 0, geo.rightEdgeAtFloor * 0.85 + shear * 0.5, H);
+        sg.addColorStop(0, 'rgba(255,248,236,0.84)'); sg.addColorStop(0.55, 'rgba(246,238,224,0.62)'); sg.addColorStop(1, 'rgba(235,226,212,0.36)');
         flctx.fillStyle = sg; flctx.fill(); flctx.restore();
 
         flctx.save(); flctx.globalCompositeOperation = 'destination-out';
-        // 1) Dikey kayıtlar: duvardaki tam X noktasından başlayıp zeminde sol pencereye doğru açılı kırılır
-        const drawMullionOnFloor = (xSeam, widthAtSeam, blurPx, alpha) => {
-          flctx.filter = `blur(${blurPx}px)`; flctx.fillStyle = `rgba(0,0,0,${alpha})`;
-          flctx.beginPath();
-          flctx.moveTo(xMullion(xSeam, -pad), -pad);
-          flctx.lineTo(xMullion(xSeam + widthAtSeam, -pad), -pad);
-          flctx.lineTo(xMullion(xSeam + widthAtSeam, H + pad), H + pad);
-          flctx.lineTo(xMullion(xSeam, H + pad), H + pad);
-          flctx.closePath(); flctx.fill();
-        };
-        drawMullionOnFloor(geo.vMullion1X, geo.vMullionW1, Math.max(4, Math.round(6.5 * s)), 0.72);
-        drawMullionOnFloor(geo.vMullion2X, geo.vMullionW2, Math.max(5.5, Math.round(8.5 * s)), 0.62);
-
-        // 2) Yatay kayıtlar: duvara değdikleri tam X noktasından perspektifle öne doğru devam eder
-        const drawTransomOnFloor = (xSeam, widthAtSeam, blurPx, alpha) => {
-          flctx.filter = `blur(${blurPx}px)`; flctx.fillStyle = `rgba(0,0,0,${alpha})`;
-          flctx.beginPath();
-          flctx.moveTo(xPersp(xSeam - widthAtSeam * 0.5, -pad), -pad);
-          flctx.lineTo(xPersp(xSeam + widthAtSeam * 0.5, -pad), -pad);
-          flctx.lineTo(xPersp(xSeam + widthAtSeam * 0.5, H + pad), H + pad);
-          flctx.lineTo(xPersp(xSeam - widthAtSeam * 0.5, H + pad), H + pad);
-          flctx.closePath(); flctx.fill();
-        };
-        const hBarFoot1 = (12 * s * Math.hypot(1, geo.slope)) / geo.slope;
-        const hBarFoot2 = (11 * s * Math.hypot(1, geo.slope)) / geo.slope;
-        drawTransomOnFloor(geo.hBar1FloorX, hBarFoot1, Math.max(4.5, Math.round(7.5 * s)), 0.64);
-        drawTransomOnFloor(geo.hBar2FloorX, hBarFoot2, Math.max(5.5, Math.round(9 * s)), 0.56);
+        flctx.filter = `blur(${Math.max(3, Math.round(5 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.90)';
+        flctx.beginPath(); flctx.moveTo(geo.vMullion1X, -4); flctx.lineTo(geo.vMullion1X + geo.vMullionW1, -4); flctx.lineTo(geo.vMullion1X + geo.vMullionW1 + shear, H + 4); flctx.lineTo(geo.vMullion1X + shear, H + 4); flctx.closePath(); flctx.fill();
+        flctx.filter = `blur(${Math.max(4, Math.round(7.5 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.82)';
+        flctx.beginPath(); flctx.moveTo(geo.vMullion2X, -4); flctx.lineTo(geo.vMullion2X + geo.vMullionW2, -4); flctx.lineTo(geo.vMullion2X + geo.vMullionW2 + shear, H + 4); flctx.lineTo(geo.vMullion2X + shear, H + 4); flctx.closePath(); flctx.fill();
+        flctx.filter = `blur(${Math.max(3.5, Math.round(6 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.72)';
+        flctx.fillRect(-20, Math.round(H * 0.48), floorSunW + 40, Math.round(8 * s));
         flctx.restore();
 
-        const mul = (state.darkMode ? 0.55 : 1.0) * ((floorTex === 'polished' || floorTex === 'marble') ? 1.15 : 1.0);
+        const mul = (state.darkMode ? 0.62 : 1.0) * ((floorTex === 'polished' || floorTex === 'marble') ? 1.25 : 1.0);
         ctx.save();
-        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.55, 0.28 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
-        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.65, 0.42 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.65, 0.32 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.75, 0.50 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
         ctx.restore();
       }
 
