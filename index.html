@@ -129,7 +129,7 @@
     .frame-mat.no-mat { background: transparent !important; box-shadow: inset 1.5px 1.5px 3px rgba(22,16,10,0.28); }
     .photo-well { width: 100%; height: 100%; position: relative; overflow: hidden; background: #221f1c; border: 1px solid rgba(255,253,249,0.65); box-shadow: inset 1.2px 1.2px 2.5px rgba(0,0,0,0.28); }
     .frame-mat.no-mat .photo-well { border: none; }
-    .photo-well img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .photo-well img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .photo-well::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255,252,246,0.08), rgba(255,252,246,0.015) 34%, rgba(255,252,246,0) 56%); }
 
     /* Tek gölgeli fotoblok künye */
@@ -338,7 +338,7 @@
     body.dark-mode .cart-item { border-bottom-color: rgba(255,255,255,0.08); }
     .cart-thumb-wrap { width: calc(70px * var(--ui-scale)); height: calc(70px * var(--ui-scale)); display: flex; align-items: center; justify-content: center; background: #eae6df; padding: calc(6px * var(--ui-scale)); }
     body.dark-mode .cart-thumb-wrap { background: #2a2927; }
-    .cart-thumb-wrap img { max-width: 100%; max-height: 100%; display: block; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+    .cart-thumb-wrap img { max-width: 100%; max-height: 100%; display: block; box-shadow: 0 2px 6px rgba(0,0,0,0.18); pointer-events: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .cart-item-title { font-size: calc(15.5px * var(--ui-scale)); font-weight: 500; margin-bottom: calc(3px * var(--ui-scale)); }
     .cart-item-dim { font-size: calc(12px * var(--ui-scale)); color: #6d6760; margin-bottom: calc(5px * var(--ui-scale)); line-height: 1.38; }
     body.dark-mode .cart-item-dim { color: #9c968d; }
@@ -382,13 +382,14 @@
       opacity: 0.78; text-decoration: underline; text-underline-offset: 3px;
     }
 
-    .cart-footer { padding: calc(18px * var(--ui-scale)) calc(30px * var(--ui-scale)) calc(24px * var(--ui-scale)); border-top: 1px solid rgba(40,37,34,0.12); background: #f2efe9; display: flex; flex-direction: column; gap: calc(12px * var(--ui-scale)); }
+    .cart-footer { padding: calc(22px * var(--ui-scale)) calc(30px * var(--ui-scale)) calc(26px * var(--ui-scale)); border-top: 1px solid rgba(40,37,34,0.12); background: #f2efe9; display: flex; flex-direction: column; gap: 0; }
     body.dark-mode .cart-footer { background: #181716; border-top-color: rgba(255,255,255,0.09); }
-    .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: calc(12px * var(--ui-scale)); }
     .cart-total-label { font-size: calc(14px * var(--ui-scale)); color: #666059; }
     body.dark-mode .cart-total-label { color: #9c968d; }
     .cart-total-value { font-size: calc(20px * var(--ui-scale)); font-weight: 500; }
-    .cart-contact-btn { width: 100%; height: calc(48px * var(--ui-scale)); border: none; background: #262320; color: #f6f4f0; font-family: inherit; font-size: calc(14px * var(--ui-scale)); cursor: pointer; }
+    #cartShippingNote { line-height: 1.55; margin-top: calc(2px * var(--ui-scale)); margin-bottom: calc(22px * var(--ui-scale)); }
+    .cart-contact-btn { width: 100%; height: calc(48px * var(--ui-scale)); margin-top: calc(4px * var(--ui-scale)); border: none; background: #262320; color: #f6f4f0; font-family: inherit; font-size: calc(14px * var(--ui-scale)); cursor: pointer; }
     body.dark-mode .cart-contact-btn { background: #ece7df; color: #1b1917; }
     .cart-contact-btn:disabled { opacity: 0.38; cursor: default; }
   
@@ -490,10 +491,12 @@
       .cart-item-price { font-size: 13.5px !important; }
       .cart-remove-btn { font-size: 12px !important; }
       .cart-frame-box { margin-top: 12px !important; padding-top: 12px !important; gap: 8px !important; }
-      .cart-footer { padding: 12px 18px max(16px, env(safe-area-inset-bottom)) !important; gap: 8px !important; }
+      .cart-footer { padding: 18px 18px max(22px, env(safe-area-inset-bottom)) !important; gap: 0 !important; }
+      .cart-total-row { margin-bottom: 10px !important; }
+      #cartShippingNote { margin-top: 2px !important; margin-bottom: 18px !important; line-height: 1.52 !important; }
       .cart-total-label { font-size: 13px !important; }
       .cart-total-value { font-size: 18px !important; }
-      .cart-contact-btn { height: 44px !important; font-size: 14px !important; }
+      .cart-contact-btn { height: 46px !important; margin-top: 4px !important; font-size: 14px !important; }
       .contact-input, .contact-textarea { font-size: 16px !important; padding: 10px 12px !important; }
       .contact-field label { font-size: 12.5px !important; }
       .contact-back-btn { font-size: 13px !important; }
@@ -525,9 +528,15 @@
     }
     body.dark-mode .frameless-overlay { background: rgba(18,17,16,0.90); }
     .frameless-overlay.open { opacity: 1; pointer-events: auto; }
+    .frameless-img-wrap {
+      display: inline-flex; align-items: center; justify-content: center;
+      max-width: 92vw; max-height: 90vh;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
     .frameless-overlay img {
       max-width: 92vw; max-height: 90vh; width: auto; height: auto;
-      display: block; object-fit: contain;
+      display: block; object-fit: contain; pointer-events: none;
+      -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       box-shadow: 0 20px 60px rgba(0,0,0,0.28);
       transform: scale(0.97); transition: transform 0.28s cubic-bezier(0.22,0.61,0.36,1);
     }
@@ -721,8 +730,8 @@
           <div class="ctrl-card">
             <div class="field-heading">Aydınlık Mod (Doku, Renk, Işık &amp; Gölge)</div>
             <div class="ctrl-grid-2">
-              <div class="ctrl-row"><div class="ctrl-label-row"><span>Duvar Dokusu</span></div><select class="ctrl-select" id="selLightWallTex"><option value="stucco">Mala Sıva</option><option value="plaster">Kireç Sıva</option><option value="concrete">Brüt Beton</option><option value="linen">Keten Doku</option><option value="limestone">Kireçtaşı</option><option value="smooth">Düz Mat</option></select></div>
-              <div class="ctrl-row"><div class="ctrl-label-row"><span>Zemin Dokusu</span></div><select class="ctrl-select" id="selLightFloorTex"><option value="concrete">Mat Beton</option><option value="polished">Parlak Beton</option><option value="wood">Ahşap Parke</option><option value="terrazzo">Terrazzo</option><option value="slate">Doğal Taş</option><option value="smooth">Düz Epoksi</option></select></div>
+              <div class="ctrl-row"><div class="ctrl-label-row"><span>Duvar Dokusu</span></div><select class="ctrl-select" id="selLightWallTex"><option value="stucco">Mala Sıva</option><option value="plaster">Kireç Sıva</option><option value="concrete">Brüt Beton</option><option value="linen">Keten Doku</option><option value="limestone">Kireçtaşı</option><option value="venetian">Venedik Sıvası</option><option value="brick">Galeri Tuğlası</option><option value="ribbed">Dikey Akustik Panel</option><option value="travertine">Traverten Taş</option><option value="smooth">Düz Mat</option></select></div>
+              <div class="ctrl-row"><div class="ctrl-label-row"><span>Zemin Dokusu</span></div><select class="ctrl-select" id="selLightFloorTex"><option value="concrete">Mat Beton</option><option value="polished">Parlak Beton</option><option value="wood">Ahşap Parke</option><option value="herringbone">Balıksırtı Parke</option><option value="terrazzo">Terrazzo</option><option value="slate">Doğal Taş</option><option value="travertine_tile">Traverten Karo</option><option value="microcement">Mikrosement</option><option value="marble">Mermer Karo</option><option value="smooth">Düz Epoksi</option></select></div>
             </div>
             <div class="ctrl-row">
               <div class="ctrl-label-row"><span>Duvar Rengi</span><span class="ctrl-val" id="valLightWall"></span></div>
@@ -756,8 +765,8 @@
           <div class="ctrl-card">
             <div class="field-heading">Karanlık Mod (Doku, Renk, Işık &amp; Gölge)</div>
             <div class="ctrl-grid-2">
-              <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Duvar Dokusu</span></div><select class="ctrl-select" id="selDarkWallTex"><option value="stucco">Mala Sıva</option><option value="plaster">Kireç Sıva</option><option value="concrete">Brüt Beton</option><option value="linen">Keten Doku</option><option value="limestone">Kireçtaşı</option><option value="smooth">Düz Mat</option></select></div>
-              <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Zemin Dokusu</span></div><select class="ctrl-select" id="selDarkFloorTex"><option value="concrete">Mat Beton</option><option value="polished">Parlak Beton</option><option value="wood">Ahşap Parke</option><option value="terrazzo">Terrazzo</option><option value="slate">Doğal Taş</option><option value="smooth">Düz Epoksi</option></select></div>
+              <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Duvar Dokusu</span></div><select class="ctrl-select" id="selDarkWallTex"><option value="stucco">Mala Sıva</option><option value="plaster">Kireç Sıva</option><option value="concrete">Brüt Beton</option><option value="linen">Keten Doku</option><option value="limestone">Kireçtaşı</option><option value="venetian">Venedik Sıvası</option><option value="brick">Galeri Tuğlası</option><option value="ribbed">Dikey Akustik Panel</option><option value="travertine">Traverten Taş</option><option value="smooth">Düz Mat</option></select></div>
+              <div class="ctrl-row"><div class="ctrl-label-row"><span>Karanlık Zemin Dokusu</span></div><select class="ctrl-select" id="selDarkFloorTex"><option value="concrete">Mat Beton</option><option value="polished">Parlak Beton</option><option value="wood">Ahşap Parke</option><option value="herringbone">Balıksırtı Parke</option><option value="terrazzo">Terrazzo</option><option value="slate">Doğal Taş</option><option value="travertine_tile">Traverten Karo</option><option value="microcement">Mikrosement</option><option value="marble">Mermer Karo</option><option value="smooth">Düz Epoksi</option></select></div>
             </div>
             <div class="ctrl-row">
               <div class="ctrl-label-row"><span>Karanlık Duvar</span><span class="ctrl-val" id="valDarkWall"></span></div>
@@ -843,13 +852,18 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;align-items:center;">
-          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.1 ▾</button>
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.2 ▾</button>
         </div>
         <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:185px;overflow-y:auto;">
-          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.1</div>
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.2</div>
           <ul style="padding-left:15px;margin:0 0 8px;">
-            <li>Üst menüdeki Bilgi butonu ve bilgi penceresi kaldırıldı.</li>
+            <li>Eser fotoğrafları için sağ tık, sürükleme ve mobil basılı tutma koruması eklendi.</li>
+            <li>Pencere gün ışığının duvar ve zemin birleşimi birebir hizalandı; yapay gölge şeridi kaldırılıp gerçekçi mimari birleşim eklendi.</li>
+            <li>Sepet altındaki toplam, kargo notu ve iletişim butonu arasındaki boşluklar dengelendi.</li>
+            <li>4 yeni duvar (Venedik Sıvası, Galeri Tuğlası, Dikey Akustik Panel, Traverten) ve 4 yeni zemin (Balıksırtı Parke, Traverten Karo, Mikrosement, Mermer Karo) dokusu eklendi.</li>
           </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.1</div>
+          <div style="color:#77716a;margin-bottom:6px;">Üst menüdeki Bilgi butonu ve bilgi penceresi kaldırıldı.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8</div>
           <div style="color:#77716a;margin-bottom:6px;">8 eser görseli ayrı sıkıştırılmış WebP dosyalarına (images/) ayrıldı, lazy-loading ve İngilizce erişilebilirlik etiketleri eklendi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.7.1</div>
@@ -949,7 +963,7 @@
       <button type="button" class="frameless-close" id="framelessCloseBtn" aria-label="Kapat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
       </button>
-      <img id="framelessImg" src="" alt="" />
+      <div class="frameless-img-wrap" id="framelessImgWrap"><img id="framelessImg" src="" alt="" draggable="false" /></div>
     </div>
   </main>
 
@@ -1312,11 +1326,15 @@
 
     function getWindowLightGeometry() {
       const s = state.scale, wallH = state.wallH, topLeftY = wallH * 0.18, slope = 0.56;
+      const hBar1StartY = wallH * 0.42, hBar2StartY = wallH * 0.72;
       return {
-        topLeftY, slope, rightEdgeAtFloor: Math.round((wallH - topLeftY) / slope),
+        topLeftY, slope,
+        rightEdgeAtFloor: (wallH - topLeftY) / slope,
         vMullion1X: Math.round(258 * s), vMullion2X: Math.round(612 * s),
         vMullionW1: Math.round(26 * s), vMullionW2: Math.round(16 * s),
-        hBar1StartY: wallH * 0.42, hBar2StartY: wallH * 0.72
+        hBar1StartY, hBar2StartY,
+        hBar1FloorX: (wallH - hBar1StartY) / slope,
+        hBar2FloorX: (wallH - hBar2StartY) / slope
       };
     }
 
@@ -1344,9 +1362,11 @@
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, wallH);
 
       const vg = ctx.createLinearGradient(0, 0, 0, wallH);
-      vg.addColorStop(0, state.darkMode ? 'rgba(0,0,0,0.28)' : 'rgba(72,68,64,0.16)');
-      vg.addColorStop(0.2, state.darkMode ? 'rgba(0,0,0,0.08)' : 'rgba(98,92,86,0.05)');
-      vg.addColorStop(0.6, 'rgba(255,252,248,0.025)'); vg.addColorStop(1, 'rgba(18,19,20,0.22)');
+      vg.addColorStop(0, state.darkMode ? 'rgba(0,0,0,0.26)' : 'rgba(72,68,64,0.14)');
+      vg.addColorStop(0.22, state.darkMode ? 'rgba(0,0,0,0.06)' : 'rgba(98,92,86,0.04)');
+      vg.addColorStop(0.78, 'rgba(255,252,248,0.015)');
+      vg.addColorStop(0.96, state.darkMode ? 'rgba(0,0,0,0.05)' : 'rgba(24,20,16,0.04)');
+      vg.addColorStop(1, state.darkMode ? 'rgba(0,0,0,0.14)' : 'rgba(24,20,16,0.09)');
       ctx.fillStyle = vg; ctx.fillRect(0, 0, W, wallH);
 
       const rand = createSeededRandom(5501);
@@ -1396,6 +1416,64 @@
           ctx.fillStyle = rand() > 0.5 ? `rgba(255,250,240,${0.02 + rand() * 0.03})` : `rgba(28,24,20,${0.025 + rand() * 0.035})`;
           ctx.fillRect(rand() * W, rand() * wallH, (180 + rand() * 480) * s, (2 + rand() * 9) * s);
         }
+      } else if (wallTex === 'venetian') {
+        // Venedik sıvası (Marmorino): ipeksi mineral bulutlanmalar ve zarif parlaklık katmanları
+        for (let i = 0; i < 460; i++) {
+          const cx = rand() * W, cy = rand() * wallH, rx = (75 + rand() * 210) * s, ry = (24 + rand() * 75) * s;
+          const a = (state.darkMode ? 0.028 : 0.024) + rand() * 0.036;
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate((rand() - 0.5) * 1.1); ctx.scale(1, ry / rx);
+          const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+          rg.addColorStop(0, rand() > 0.44 ? `rgba(255,253,248,${a * 1.15})` : `rgba(32,28,24,${a * 0.9})`);
+          rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        const silk = ctx.createLinearGradient(0, 0, W * 0.7, wallH);
+        silk.addColorStop(0, 'rgba(255,252,246,0.06)'); silk.addColorStop(0.5, 'rgba(255,252,246,0)'); silk.addColorStop(1, 'rgba(255,252,246,0.05)');
+        ctx.fillStyle = silk; ctx.fillRect(0, 0, W, wallH);
+      } else if (wallTex === 'brick') {
+        // Boyalı galeri tuğlası (SoHo loft dokusu)
+        const bh = Math.max(16, Math.round(28 * s)), bw = Math.round(bh * 3.1), mortar = Math.max(1.5, Math.round(2.4 * s));
+        for (let row = 0, y = 0; y < wallH; row++, y += bh) {
+          const offset = (row % 2) * Math.round(bw * 0.5);
+          for (let x = -offset; x < W; x += bw) {
+            const tone = (rand() - 0.5) * 0.055;
+            ctx.fillStyle = tone > 0 ? `rgba(255,252,248,${tone})` : `rgba(18,16,14,${-tone * 1.1})`;
+            ctx.fillRect(x + mortar, y + mortar, bw - mortar * 2, bh - mortar * 2);
+            // Tuğla üst kenar ışık, alt kenar hafif gölge
+            ctx.fillStyle = state.darkMode ? 'rgba(255,255,255,0.03)' : 'rgba(255,253,248,0.08)';
+            ctx.fillRect(x + mortar, y + mortar, bw - mortar * 2, 1);
+          }
+          ctx.fillStyle = state.darkMode ? 'rgba(0,0,0,0.22)' : 'rgba(34,30,26,0.11)';
+          ctx.fillRect(0, y, W, mortar);
+        }
+        for (let row = 0, y = 0; y < wallH; row++, y += bh) {
+          const offset = (row % 2) * Math.round(bw * 0.5);
+          ctx.fillStyle = state.darkMode ? 'rgba(0,0,0,0.18)' : 'rgba(34,30,26,0.09)';
+          for (let x = -offset; x < W; x += bw) ctx.fillRect(x, y, mortar, bh);
+        }
+      } else if (wallTex === 'ribbed') {
+        // Mimari dikey akustik çıta / yivli panel
+        const pitch = Math.max(10, Math.round(18 * s)), groove = Math.max(2, Math.round(4 * s));
+        for (let x = 0; x < W; x += pitch) {
+          const slatGrad = ctx.createLinearGradient(x, 0, x + pitch - groove, 0);
+          slatGrad.addColorStop(0, state.darkMode ? 'rgba(255,252,246,0.045)' : 'rgba(255,253,248,0.09)');
+          slatGrad.addColorStop(0.55, 'rgba(0,0,0,0)');
+          slatGrad.addColorStop(1, state.darkMode ? 'rgba(0,0,0,0.16)' : 'rgba(24,20,16,0.085)');
+          ctx.fillStyle = slatGrad; ctx.fillRect(x, 0, pitch - groove, wallH);
+          ctx.fillStyle = state.darkMode ? 'rgba(0,0,0,0.30)' : 'rgba(28,24,20,0.14)';
+          ctx.fillRect(x + pitch - groove, 0, groove, wallH);
+        }
+      } else if (wallTex === 'travertine') {
+        // Traverten doğal taş: yatay tortul damarlar ve zarif gözenekler
+        for (let i = 0; i < 340; i++) {
+          const y = rand() * wallH, hBand = (1.5 + rand() * 8) * s, x = rand() * W - 120 * s, wBand = (160 + rand() * 520) * s;
+          ctx.fillStyle = rand() > 0.45 ? `rgba(255,248,236,${0.025 + rand() * 0.04})` : `rgba(48,38,28,${0.025 + rand() * 0.045})`;
+          ctx.fillRect(x, y, wBand, hBand);
+        }
+        for (let i = 0; i < Math.round(W * 0.25); i++) {
+          ctx.fillStyle = `rgba(38,30,22,${0.05 + rand() * 0.09})`;
+          ctx.fillRect(rand() * W, rand() * wallH, (3 + rand() * 14) * s, Math.max(1, (0.8 + rand() * 1.4) * s));
+        }
       }
 
       if (spotlights) {
@@ -1412,26 +1490,31 @@
         });
       }
 
-      const lightW = Math.min(W, geo.rightEdgeAtFloor + Math.round(140 * s));
+      const lightW = Math.min(W, Math.ceil(geo.rightEdgeAtFloor + 160 * s));
       dom.sunOverlayCanvas.width = lightW; dom.sunOverlayCanvas.height = wallH;
       const sctx = dom.sunOverlayCanvas.getContext('2d'); sctx.clearRect(0, 0, lightW, wallH);
 
       if (sunFactor > 0.01) {
+        const pad = 28;
         const mc = document.createElement('canvas'); mc.width = lightW; mc.height = wallH;
         const mctx = mc.getContext('2d');
         mctx.save(); mctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`;
-        mctx.beginPath(); mctx.moveTo(-20, geo.topLeftY - 12); mctx.lineTo(geo.rightEdgeAtFloor, wallH + 14); mctx.lineTo(-20, wallH + 14); mctx.closePath();
+        mctx.beginPath();
+        mctx.moveTo(-pad, geo.topLeftY - pad * geo.slope);
+        mctx.lineTo(geo.rightEdgeAtFloor + pad / geo.slope, wallH + pad);
+        mctx.lineTo(-pad, wallH + pad);
+        mctx.closePath();
         const sg = mctx.createLinearGradient(0, geo.topLeftY, geo.rightEdgeAtFloor, wallH);
-        sg.addColorStop(0, 'rgba(255,251,245,0.94)'); sg.addColorStop(0.38, 'rgba(255,249,240,0.80)'); sg.addColorStop(0.78, 'rgba(255,245,232,0.62)'); sg.addColorStop(1, 'rgba(255,242,224,0.44)');
+        sg.addColorStop(0, 'rgba(255,251,245,0.94)'); sg.addColorStop(0.38, 'rgba(255,249,240,0.80)'); sg.addColorStop(0.78, 'rgba(255,245,232,0.62)'); sg.addColorStop(1, 'rgba(255,242,224,0.48)');
         mctx.fillStyle = sg; mctx.fill(); mctx.restore();
 
         mctx.save(); mctx.globalCompositeOperation = 'destination-out';
-        mctx.filter = `blur(${Math.max(2.5, Math.round(4.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.92)'; mctx.fillRect(geo.vMullion1X, 0, geo.vMullionW1, wallH + 20);
-        mctx.filter = `blur(${Math.max(4, Math.round(7.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.84)'; mctx.fillRect(geo.vMullion2X, 0, geo.vMullionW2, wallH + 20);
+        mctx.filter = `blur(${Math.max(2.5, Math.round(4.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.92)'; mctx.fillRect(geo.vMullion1X, -pad, geo.vMullionW1, wallH + pad * 2);
+        mctx.filter = `blur(${Math.max(4, Math.round(7.5 * s))}px)`; mctx.fillStyle = 'rgba(0,0,0,0.84)'; mctx.fillRect(geo.vMullion2X, -pad, geo.vMullionW2, wallH + pad * 2);
         mctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`; mctx.strokeStyle = 'rgba(0,0,0,0.88)'; mctx.lineWidth = Math.round(14 * s);
-        mctx.beginPath(); mctx.moveTo(-20, geo.hBar1StartY - 20 * geo.slope); mctx.lineTo(lightW, geo.hBar1StartY + lightW * geo.slope); mctx.stroke();
+        mctx.beginPath(); mctx.moveTo(-pad, geo.hBar1StartY - pad * geo.slope); mctx.lineTo(lightW + pad, geo.hBar1StartY + (lightW + pad) * geo.slope); mctx.stroke();
         mctx.filter = `blur(${Math.max(4.5, Math.round(8 * s))}px)`; mctx.strokeStyle = 'rgba(0,0,0,0.78)'; mctx.lineWidth = Math.round(13 * s);
-        mctx.beginPath(); mctx.moveTo(-20, geo.hBar2StartY - 20 * geo.slope); mctx.lineTo(lightW, geo.hBar2StartY + lightW * geo.slope); mctx.stroke();
+        mctx.beginPath(); mctx.moveTo(-pad, geo.hBar2StartY - pad * geo.slope); mctx.lineTo(lightW + pad, geo.hBar2StartY + (lightW + pad) * geo.slope); mctx.stroke();
         mctx.restore();
 
         const mul = state.darkMode ? 0.68 : 1.0;
@@ -1442,7 +1525,7 @@
         sctx.globalAlpha = Math.min(1, sunFactor * mul); sctx.drawImage(mc, 0, 0);
       }
 
-      const grainAmt = wallTex === 'smooth' ? 0.018 : (wallTex === 'stucco' || wallTex === 'concrete' || wallTex === 'limestone') ? 0.088 : 0.045;
+      const grainAmt = (wallTex === 'smooth' || wallTex === 'venetian') ? 0.018 : (wallTex === 'stucco' || wallTex === 'concrete' || wallTex === 'limestone' || wallTex === 'travertine' || wallTex === 'brick') ? 0.082 : 0.045;
       ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = createMicroGrainPattern(ctx, 256, grainAmt, 48271); ctx.fillRect(0, 0, W, wallH); ctx.restore();
     }
 
@@ -1538,46 +1621,162 @@
           for (let k = 0; k < 5; k++) { vx += (40 + rand() * 90) * s; vy += (rand() - 0.5) * 14 * s; ctx.lineTo(vx, vy); }
           ctx.strokeStyle = `rgba(186,188,190,${0.05 + rand() * 0.08})`; ctx.stroke();
         }
+      } else if (floorTex === 'herringbone') {
+        // Balıksırtı meşe parke (perspektifli Paris galerisi zemini)
+        const rowRatios = [0, 0.16, 0.35, 0.58, 0.80, 1.0];
+        const { r: br, g: bgc, b: bb } = hexToRgb(floorHex);
+        const isGrey = Math.abs(br - bb) < 10;
+        const wr = isGrey ? Math.min(255, br + 28) : br, wg = isGrey ? Math.min(255, bgc + 7) : bgc, wb = isGrey ? Math.max(0, bb - 18) : bb;
+        const cl = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        for (let r = 0; r < rowRatios.length - 1; r++) {
+          const y0 = Math.round(rowRatios[r] * H), y1 = Math.round(rowRatios[r + 1] * H), rh = Math.max(3, y1 - y0);
+          const colW = Math.round((56 + r * 14) * s);
+          for (let col = -1, x = -colW; x < W + colW; col++, x += colW) {
+            const dir = (col + r) % 2 === 0 ? 1 : -1;
+            const shift = (rand() - 0.5) * 22 + dir * 7;
+            ctx.fillStyle = `rgb(${cl(wr + shift)},${cl(wg + shift * 0.72)},${cl(wb + shift * 0.45)})`;
+            ctx.beginPath();
+            if (dir > 0) {
+              ctx.moveTo(x, y0); ctx.lineTo(x + colW, y0 + rh * 0.42); ctx.lineTo(x + colW, y1 + rh * 0.42); ctx.lineTo(x, y1);
+            } else {
+              ctx.moveTo(x, y0 + rh * 0.42); ctx.lineTo(x + colW, y0); ctx.lineTo(x + colW, y1); ctx.lineTo(x, y1 + rh * 0.42);
+            }
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = 'rgba(18,10,4,0.34)'; ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      } else if (floorTex === 'travertine_tile') {
+        // Büyük traverten taş karolar (perspektifli derz çizgileri)
+        const rows = [0, 0.24, 0.56, 1.0];
+        for (let r = 0; r < rows.length - 1; r++) {
+          const y0 = Math.round(rows[r] * H), y1 = Math.round(rows[r + 1] * H), rh = y1 - y0;
+          const tileW = Math.round((240 + r * 70) * s);
+          const offset = (r % 2) * Math.round(tileW * 0.48);
+          for (let x = -offset; x < W; x += tileW) {
+            const tone = (rand() - 0.5) * 0.06;
+            ctx.fillStyle = tone > 0 ? `rgba(255,248,236,${tone})` : `rgba(22,18,14,${-tone})`;
+            ctx.fillRect(x, y0, tileW, rh);
+            for (let v = 0; v < 4; v++) {
+              ctx.fillStyle = rand() > 0.5 ? 'rgba(255,250,240,0.04)' : 'rgba(30,24,18,0.045)';
+              ctx.fillRect(x + rand() * tileW * 0.3, y0 + rand() * rh, tileW * (0.4 + rand() * 0.5), 1 + rand() * 2);
+            }
+            ctx.strokeStyle = state.darkMode ? 'rgba(0,0,0,0.36)' : 'rgba(28,24,20,0.20)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + (r - 1) * 4, y1); ctx.stroke();
+          }
+          if (r > 0) {
+            ctx.fillStyle = state.darkMode ? 'rgba(0,0,0,0.42)' : 'rgba(28,24,20,0.22)';
+            ctx.fillRect(0, y0, W, 1);
+          }
+        }
+      } else if (floorTex === 'microcement') {
+        // Çağdaş galeri mikrosementi: derzsiz yumuşak bulutlanma ve saten yansıma
+        for (let i = 0; i < 360; i++) {
+          const cx = rand() * W, cy = rand() * H, rx = (95 + rand() * 280) * s, ry = (10 + rand() * 26) * s;
+          const a = 0.025 + rand() * 0.05;
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate((rand() - 0.5) * 0.06); ctx.scale(1, ry / rx);
+          const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+          rg.addColorStop(0, rand() > 0.48 ? `rgba(225,222,216,${a})` : `rgba(18,18,19,${a})`);
+          rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        const wRgb = hexToRgb(wallHex);
+        const softRef = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+        softRef.addColorStop(0, `rgba(${wRgb.r},${wRgb.g},${wRgb.b},0.16)`);
+        softRef.addColorStop(1, `rgba(${wRgb.r},${wRgb.g},${wRgb.b},0)`);
+        ctx.fillStyle = softRef; ctx.fillRect(0, 0, W, H * 0.75);
+      } else if (floorTex === 'marble') {
+        // Damarlı mermer karo + saten yansıma
+        const rows = [0, 0.34, 0.72, 1.0];
+        for (let i = 0; i < 65; i++) {
+          ctx.beginPath(); let vx = rand() * W, vy = rand() * H; ctx.moveTo(vx, vy);
+          for (let k = 0; k < 6; k++) { vx += (35 + rand() * 110) * s; vy += (rand() - 0.45) * 18 * s; ctx.lineTo(vx, vy); }
+          ctx.strokeStyle = rand() > 0.35 ? `rgba(245,243,238,${0.05 + rand() * 0.09})` : `rgba(14,14,16,${0.06 + rand() * 0.09})`;
+          ctx.lineWidth = (0.7 + rand() * 1.4) * Math.min(1.4, s); ctx.stroke();
+        }
+        for (let r = 0; r < rows.length - 1; r++) {
+          const y0 = Math.round(rows[r] * H), y1 = Math.round(rows[r + 1] * H);
+          const slabW = Math.round((300 + r * 80) * s);
+          if (r > 0) { ctx.fillStyle = 'rgba(18,18,20,0.22)'; ctx.fillRect(0, y0, W, 1); }
+          for (let x = 0; x < W; x += slabW) {
+            ctx.fillStyle = 'rgba(18,18,20,0.18)'; ctx.fillRect(x, y0, 1, y1 - y0);
+          }
+        }
+        const wRgb = hexToRgb(wallHex);
+        const mGloss = ctx.createLinearGradient(0, 0, 0, H);
+        mGloss.addColorStop(0, `rgba(${wRgb.r},${wRgb.g},${wRgb.b},0.26)`);
+        mGloss.addColorStop(0.55, `rgba(${wRgb.r},${wRgb.g},${wRgb.b},0.08)`);
+        mGloss.addColorStop(1, 'rgba(255,255,255,0.02)');
+        ctx.fillStyle = mGloss; ctx.fillRect(0, 0, W, H);
       }
 
-      const fg = floorTex === 'smooth' || floorTex === 'polished' ? 0.025 : floorTex === 'concrete' ? 0.09 : 0.055;
+      const fg = (floorTex === 'smooth' || floorTex === 'polished' || floorTex === 'marble' || floorTex === 'microcement') ? 0.025 : floorTex === 'concrete' ? 0.085 : 0.05;
       ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = createMicroGrainPattern(ctx, 256, fg, 77119); ctx.fillRect(0, 0, W, H); ctx.restore();
 
       const sheen = ctx.createLinearGradient(0, 0, 0, H * 0.72);
-      sheen.addColorStop(0, floorTex === 'smooth' ? 'rgba(225,222,216,0.20)' : state.darkMode ? 'rgba(160,158,154,0.06)' : 'rgba(210,206,200,0.12)');
+      sheen.addColorStop(0, floorTex === 'smooth' ? 'rgba(225,222,216,0.18)' : state.darkMode ? 'rgba(160,158,154,0.05)' : 'rgba(210,206,200,0.10)');
       sheen.addColorStop(1, 'rgba(210,206,200,0)');
       ctx.fillStyle = sheen; ctx.fillRect(0, 0, W, H * 0.72);
 
+      // Duvar-zemin birleşiminde sıkı, gerçekçi temas gölgesi (gün ışığından ÖNCE)
+      const aoH = Math.round(Math.max(8, 11 * s));
+      const ao = ctx.createLinearGradient(0, 0, 0, aoH);
+      ao.addColorStop(0, state.darkMode ? 'rgba(0,0,0,0.34)' : 'rgba(18,16,14,0.22)');
+      ao.addColorStop(0.35, state.darkMode ? 'rgba(0,0,0,0.12)' : 'rgba(18,16,14,0.07)');
+      ao.addColorStop(1, 'rgba(18,16,14,0)');
+      ctx.fillStyle = ao; ctx.fillRect(0, 0, W, aoH);
+
       if (sunFactor > 0.01) {
-        const shear = Math.round(H * 1.42), floorSunW = Math.min(W, geo.rightEdgeAtFloor + shear + Math.round(140 * s));
+        const shear = H * 1.42, dxPerY = shear / Math.max(1, H), pad = 28;
+        const fx = (xSeam, y) => xSeam + y * dxPerY;
+        const floorSunW = Math.min(W, Math.ceil(geo.rightEdgeAtFloor + shear + 160 * s));
         const fl = document.createElement('canvas'); fl.width = floorSunW; fl.height = H;
         const flctx = fl.getContext('2d');
         flctx.save(); flctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`;
-        flctx.beginPath(); flctx.moveTo(-20, 0); flctx.lineTo(geo.rightEdgeAtFloor, 0); flctx.lineTo(geo.rightEdgeAtFloor + shear, H + 4); flctx.lineTo(-20 + shear * 0.18, H + 4); flctx.closePath();
+        flctx.beginPath();
+        flctx.moveTo(-40, -pad);
+        flctx.lineTo(fx(geo.rightEdgeAtFloor, -pad), -pad);
+        flctx.lineTo(fx(geo.rightEdgeAtFloor, H + pad), H + pad);
+        flctx.lineTo(-40, H + pad);
+        flctx.closePath();
         const sg = flctx.createLinearGradient(0, 0, geo.rightEdgeAtFloor * 0.85 + shear * 0.5, H);
-        sg.addColorStop(0, 'rgba(255,248,236,0.84)'); sg.addColorStop(0.55, 'rgba(246,238,224,0.62)'); sg.addColorStop(1, 'rgba(235,226,212,0.36)');
+        sg.addColorStop(0, 'rgba(255,248,236,0.88)'); sg.addColorStop(0.55, 'rgba(246,238,224,0.66)'); sg.addColorStop(1, 'rgba(235,226,212,0.40)');
         flctx.fillStyle = sg; flctx.fill(); flctx.restore();
 
         flctx.save(); flctx.globalCompositeOperation = 'destination-out';
-        flctx.filter = `blur(${Math.max(3, Math.round(5 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.90)';
-        flctx.beginPath(); flctx.moveTo(geo.vMullion1X, -4); flctx.lineTo(geo.vMullion1X + geo.vMullionW1, -4); flctx.lineTo(geo.vMullion1X + geo.vMullionW1 + shear, H + 4); flctx.lineTo(geo.vMullion1X + shear, H + 4); flctx.closePath(); flctx.fill();
-        flctx.filter = `blur(${Math.max(4, Math.round(7.5 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.82)';
-        flctx.beginPath(); flctx.moveTo(geo.vMullion2X, -4); flctx.lineTo(geo.vMullion2X + geo.vMullionW2, -4); flctx.lineTo(geo.vMullion2X + geo.vMullionW2 + shear, H + 4); flctx.lineTo(geo.vMullion2X + shear, H + 4); flctx.closePath(); flctx.fill();
-        flctx.filter = `blur(${Math.max(3.5, Math.round(6 * s))}px)`; flctx.fillStyle = 'rgba(0,0,0,0.72)';
-        flctx.fillRect(-20, Math.round(H * 0.48), floorSunW + 40, Math.round(8 * s));
+        const drawFloorShadowBand = (xSeam, widthAtSeam, blurPx, alpha) => {
+          flctx.filter = `blur(${blurPx}px)`; flctx.fillStyle = `rgba(0,0,0,${alpha})`;
+          flctx.beginPath();
+          flctx.moveTo(fx(xSeam, -pad), -pad);
+          flctx.lineTo(fx(xSeam + widthAtSeam, -pad), -pad);
+          flctx.lineTo(fx(xSeam + widthAtSeam, H + pad), H + pad);
+          flctx.lineTo(fx(xSeam, H + pad), H + pad);
+          flctx.closePath(); flctx.fill();
+        };
+        // Dikey kayıt gölgeleri: duvar alt kenarındaki x konumuyla 0px sapmasız birleşir
+        drawFloorShadowBand(geo.vMullion1X, geo.vMullionW1, Math.max(2.5, Math.round(4.5 * s)), 0.90);
+        drawFloorShadowBand(geo.vMullion2X, geo.vMullionW2, Math.max(4, Math.round(7.5 * s)), 0.82);
+        // Yatay kayıt gölgeleri: duvarın tabanına değdiği tam x noktasından zeminde devam eder
+        const hBarFoot1 = (14 * s * Math.hypot(1, geo.slope)) / geo.slope;
+        const hBarFoot2 = (13 * s * Math.hypot(1, geo.slope)) / geo.slope;
+        drawFloorShadowBand(geo.hBar1FloorX - hBarFoot1 * 0.5, hBarFoot1, Math.max(3, Math.round(5.5 * s)), 0.84);
+        drawFloorShadowBand(geo.hBar2FloorX - hBarFoot2 * 0.5, hBarFoot2, Math.max(4.5, Math.round(8 * s)), 0.74);
         flctx.restore();
 
-        const mul = (state.darkMode ? 0.62 : 1.0) * (floorTex === 'polished' ? 1.25 : 1.0);
+        const mul = (state.darkMode ? 0.62 : 1.0) * ((floorTex === 'polished' || floorTex === 'marble') ? 1.22 : 1.0);
         ctx.save();
-        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.65, 0.32 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
-        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.75, 0.50 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.68, 0.36 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.78, 0.52 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
         ctx.restore();
       }
 
-      const aoH = Math.round(Math.max(12, 16 * s));
-      const ao = ctx.createLinearGradient(0, 0, 0, aoH);
-      ao.addColorStop(0, 'rgba(10,11,12,0.58)'); ao.addColorStop(0.32, 'rgba(14,15,16,0.24)'); ao.addColorStop(1, 'rgba(14,15,16,0)');
-      ctx.fillStyle = ao; ctx.fillRect(0, 0, W, aoH);
+      // Çok ince mimari birleşim çizgisi (gün ışığını kesmeden köşe derinliği verir)
+      ctx.fillStyle = state.darkMode ? 'rgba(0,0,0,0.34)' : 'rgba(22,19,16,0.18)';
+      ctx.fillRect(0, 0, W, 1);
+      const microCrease = ctx.createLinearGradient(0, 1, 0, Math.min(5, H));
+      microCrease.addColorStop(0, state.darkMode ? 'rgba(0,0,0,0.14)' : 'rgba(22,19,16,0.06)');
+      microCrease.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = microCrease; ctx.fillRect(0, 1, W, Math.min(4, H));
     }
 
     /* Örnek Fotoğraflar */
@@ -2247,7 +2446,7 @@
       rows.forEach(({ art, sel }) => {
         const row = document.createElement('div'); row.className = 'cart-item';
         row.innerHTML = `
-          <div class="cart-thumb-wrap"><img src="${getArtworkImageSrc(art)}" alt="${art.title || ''}" /></div>
+          <div class="cart-thumb-wrap"><img src="${getArtworkImageSrc(art)}" alt="${art.title || ''}" draggable="false" /></div>
           <div class="cart-item-info">
             <div class="cart-item-title">${art.title || ''}</div>
             <div class="cart-item-dim">${sel.dimensions}<br />${sel.paper}</div>
@@ -2663,34 +2862,32 @@
     renderWallAndSunlight = function() {
       ensureV26Settings();
       _origRenderWall();
-      // Duvar alt kenarındaki koyu şeridi hafifletip doğal birleşim sağla
-      const W = dom.wallCanvas.width, wallH = dom.wallCanvas.height;
-      const ctx = dom.wallCanvas.getContext('2d');
-      const { wallHex } = getActiveThemeSettings();
-      const wRgb = hexToRgb(wallHex);
-      const softBot = ctx.createLinearGradient(0, wallH - 28, 0, wallH);
-      softBot.addColorStop(0, `rgba(${wRgb.r},${wRgb.g},${wRgb.b},0)`);
-      softBot.addColorStop(1, `rgba(${wRgb.r},${wRgb.g},${wRgb.b},0.35)`);
-      ctx.fillStyle = softBot; ctx.fillRect(0, wallH - 28, W, 28);
       applySignatureStyles();
     };
 
     const _origRenderFloor = renderConcreteFloor;
     renderConcreteFloor = function() {
       _origRenderFloor();
-      const W = dom.floorCanvas.width, H = dom.floorCanvas.height;
-      const ctx = dom.floorCanvas.getContext('2d');
-      const { floorHex, wallHex } = getActiveThemeSettings();
-      const fRgb = hexToRgb(floorHex), wRgb = hexToRgb(wallHex);
-      const fixBand = ctx.createLinearGradient(0, 0, 0, Math.min(20, H));
-      fixBand.addColorStop(0.0, `rgba(${Math.round(fRgb.r * 0.85 + wRgb.r * 0.15)},${Math.round(fRgb.g * 0.85 + wRgb.g * 0.15)},${Math.round(fRgb.b * 0.85 + wRgb.b * 0.15)},0.52)`);
-      fixBand.addColorStop(0.35, `rgba(${fRgb.r},${fRgb.g},${fRgb.b},0.22)`);
-      fixBand.addColorStop(1.0, `rgba(${fRgb.r},${fRgb.g},${fRgb.b},0)`);
-      ctx.fillStyle = fixBand; ctx.fillRect(0, 0, W, Math.min(20, H));
-      ctx.fillStyle = state.darkMode ? 'rgba(0,0,0,0.28)' : 'rgba(26,24,22,0.18)';
-      ctx.fillRect(0, 0, W, 1);
       applySignatureStyles();
     };
+
+    /* === v2.8.2: GÖRSEL KORUMASI (SAĞ TIK & SÜRÜKLEME ENGELİ) === */
+    (function bindImageProtection() {
+      const isEditableOrBuilder = (el) => {
+        if (!el || !el.closest) return false;
+        return Boolean(el.closest('input, textarea, select, .builder-panel'));
+      };
+      document.addEventListener('contextmenu', (e) => {
+        if (isEditableOrBuilder(e.target)) return;
+        e.preventDefault();
+      });
+      document.addEventListener('dragstart', (e) => {
+        if (isEditableOrBuilder(e.target)) return;
+        if (e.target && (e.target.tagName === 'IMG' || e.target.closest('.photo-well, .frame-button, .frameless-overlay, .cart-thumb-wrap'))) {
+          e.preventDefault();
+        }
+      });
+    })();
 
     function openFramelessPreview(src, alt) {
       const ov = document.getElementById('framelessOverlay'), img = document.getElementById('framelessImg');
