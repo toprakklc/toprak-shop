@@ -852,16 +852,15 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;align-items:center;">
-          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.2 ▾</button>
+          <button type="button" id="builderVersionTag" style="background:none;border:none;font-family:inherit;font-size:10.5px;color:#787169;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0;">v2.8.3 ▾</button>
         </div>
         <div id="versionChangelogBox" style="display:none;background:#ffffff;border:1px solid rgba(35,32,28,0.14);border-radius:5px;padding:10px 11px;font-size:11px;line-height:1.5;color:#38332e;max-height:185px;overflow-y:auto;">
-          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.2</div>
+          <div style="font-weight:600;color:#1c1a18;margin-bottom:4px;">v2.8.3</div>
           <ul style="padding-left:15px;margin:0 0 8px;">
-            <li>Eser fotoğrafları için sağ tık, sürükleme ve mobil basılı tutma koruması eklendi.</li>
-            <li>Pencere gün ışığının duvar ve zemin birleşimi birebir hizalandı; yapay gölge şeridi kaldırılıp gerçekçi mimari birleşim eklendi.</li>
-            <li>Sepet altındaki toplam, kargo notu ve iletişim butonu arasındaki boşluklar dengelendi.</li>
-            <li>4 yeni duvar (Venedik Sıvası, Galeri Tuğlası, Dikey Akustik Panel, Traverten) ve 4 yeni zemin (Balıksırtı Parke, Traverten Karo, Mikrosement, Mermer Karo) dokusu eklendi.</li>
+            <li>Zemindeki pencere ışığı gerçek 3B perspektif açısıyla (çaprazlaşan pencere kareleri ve yumuşak gün ışığı geçişiyle) yeniden oluşturuldu.</li>
           </ul>
+          <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.2</div>
+          <div style="color:#77716a;margin-bottom:6px;">Fotoğraf koruması, duvar-zemin birleşimi, sepet alt boşlukları ve 8 yeni duvar/zemin dokusu eklendi.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8.1</div>
           <div style="color:#77716a;margin-bottom:6px;">Üst menüdeki Bilgi butonu ve bilgi penceresi kaldırıldı.</div>
           <div style="font-weight:600;color:#6b655e;margin-bottom:4px;">v2.8</div>
@@ -1727,46 +1726,63 @@
       ctx.fillStyle = ao; ctx.fillRect(0, 0, W, aoH);
 
       if (sunFactor > 0.01) {
-        const shear = H * 1.42, dxPerY = shear / Math.max(1, H), pad = 28;
-        const fx = (xSeam, y) => xSeam + y * dxPerY;
-        const floorSunW = Math.min(W, Math.ceil(geo.rightEdgeAtFloor + shear + 160 * s));
+        // Gerçek 3B tek kaçış noktalı perspektif pencere ışığı:
+        // - Yatay pencere kenarı ve yatay kayıtlar (Z eksenine paralel) zeminde kaçış noktasından dışa doğru perspektifle açılır
+        // - Dikey kayıtlar zeminde sol pencereye doğru (aşağı-sola) kırılarak gerçek pencere karelerini oluşturur
+        const vpX = 520 * s, depthRef = Math.max(120, state.wallH * 0.42), pad = 28;
+        const xPersp = (xSeam, y) => vpX + (xSeam - vpX) * (1 + y / depthRef);
+        const mullionSlopeX = -1.45; // sol duvardaki pencereye doğru doğal kırılım
+        const xMullion = (xSeam, y) => xSeam + y * mullionSlopeX;
+
+        const floorSunW = Math.min(W, Math.ceil(xPersp(geo.rightEdgeAtFloor, H + pad) + 140 * s));
         const fl = document.createElement('canvas'); fl.width = floorSunW; fl.height = H;
         const flctx = fl.getContext('2d');
-        flctx.save(); flctx.filter = `blur(${Math.max(3, Math.round(5.5 * s))}px)`;
+
+        flctx.save(); flctx.filter = `blur(${Math.max(4, Math.round(7 * s))}px)`;
         flctx.beginPath();
         flctx.moveTo(-40, -pad);
-        flctx.lineTo(fx(geo.rightEdgeAtFloor, -pad), -pad);
-        flctx.lineTo(fx(geo.rightEdgeAtFloor, H + pad), H + pad);
+        flctx.lineTo(xPersp(geo.rightEdgeAtFloor, -pad), -pad);
+        flctx.lineTo(xPersp(geo.rightEdgeAtFloor, H + pad), H + pad);
         flctx.lineTo(-40, H + pad);
         flctx.closePath();
-        const sg = flctx.createLinearGradient(0, 0, geo.rightEdgeAtFloor * 0.85 + shear * 0.5, H);
-        sg.addColorStop(0, 'rgba(255,248,236,0.88)'); sg.addColorStop(0.55, 'rgba(246,238,224,0.66)'); sg.addColorStop(1, 'rgba(235,226,212,0.40)');
+        const sg = flctx.createLinearGradient(0, 0, xPersp(geo.rightEdgeAtFloor, H * 0.5), H);
+        sg.addColorStop(0, 'rgba(255,249,240,0.82)'); sg.addColorStop(0.55, 'rgba(248,241,230,0.58)'); sg.addColorStop(1, 'rgba(238,230,218,0.34)');
         flctx.fillStyle = sg; flctx.fill(); flctx.restore();
 
         flctx.save(); flctx.globalCompositeOperation = 'destination-out';
-        const drawFloorShadowBand = (xSeam, widthAtSeam, blurPx, alpha) => {
+        // 1) Dikey kayıtlar: duvardaki tam X noktasından başlayıp zeminde sol pencereye doğru açılı kırılır
+        const drawMullionOnFloor = (xSeam, widthAtSeam, blurPx, alpha) => {
           flctx.filter = `blur(${blurPx}px)`; flctx.fillStyle = `rgba(0,0,0,${alpha})`;
           flctx.beginPath();
-          flctx.moveTo(fx(xSeam, -pad), -pad);
-          flctx.lineTo(fx(xSeam + widthAtSeam, -pad), -pad);
-          flctx.lineTo(fx(xSeam + widthAtSeam, H + pad), H + pad);
-          flctx.lineTo(fx(xSeam, H + pad), H + pad);
+          flctx.moveTo(xMullion(xSeam, -pad), -pad);
+          flctx.lineTo(xMullion(xSeam + widthAtSeam, -pad), -pad);
+          flctx.lineTo(xMullion(xSeam + widthAtSeam, H + pad), H + pad);
+          flctx.lineTo(xMullion(xSeam, H + pad), H + pad);
           flctx.closePath(); flctx.fill();
         };
-        // Dikey kayıt gölgeleri: duvar alt kenarındaki x konumuyla 0px sapmasız birleşir
-        drawFloorShadowBand(geo.vMullion1X, geo.vMullionW1, Math.max(2.5, Math.round(4.5 * s)), 0.90);
-        drawFloorShadowBand(geo.vMullion2X, geo.vMullionW2, Math.max(4, Math.round(7.5 * s)), 0.82);
-        // Yatay kayıt gölgeleri: duvarın tabanına değdiği tam x noktasından zeminde devam eder
-        const hBarFoot1 = (14 * s * Math.hypot(1, geo.slope)) / geo.slope;
-        const hBarFoot2 = (13 * s * Math.hypot(1, geo.slope)) / geo.slope;
-        drawFloorShadowBand(geo.hBar1FloorX - hBarFoot1 * 0.5, hBarFoot1, Math.max(3, Math.round(5.5 * s)), 0.84);
-        drawFloorShadowBand(geo.hBar2FloorX - hBarFoot2 * 0.5, hBarFoot2, Math.max(4.5, Math.round(8 * s)), 0.74);
+        drawMullionOnFloor(geo.vMullion1X, geo.vMullionW1, Math.max(4, Math.round(6.5 * s)), 0.72);
+        drawMullionOnFloor(geo.vMullion2X, geo.vMullionW2, Math.max(5.5, Math.round(8.5 * s)), 0.62);
+
+        // 2) Yatay kayıtlar: duvara değdikleri tam X noktasından perspektifle öne doğru devam eder
+        const drawTransomOnFloor = (xSeam, widthAtSeam, blurPx, alpha) => {
+          flctx.filter = `blur(${blurPx}px)`; flctx.fillStyle = `rgba(0,0,0,${alpha})`;
+          flctx.beginPath();
+          flctx.moveTo(xPersp(xSeam - widthAtSeam * 0.5, -pad), -pad);
+          flctx.lineTo(xPersp(xSeam + widthAtSeam * 0.5, -pad), -pad);
+          flctx.lineTo(xPersp(xSeam + widthAtSeam * 0.5, H + pad), H + pad);
+          flctx.lineTo(xPersp(xSeam - widthAtSeam * 0.5, H + pad), H + pad);
+          flctx.closePath(); flctx.fill();
+        };
+        const hBarFoot1 = (12 * s * Math.hypot(1, geo.slope)) / geo.slope;
+        const hBarFoot2 = (11 * s * Math.hypot(1, geo.slope)) / geo.slope;
+        drawTransomOnFloor(geo.hBar1FloorX, hBarFoot1, Math.max(4.5, Math.round(7.5 * s)), 0.64);
+        drawTransomOnFloor(geo.hBar2FloorX, hBarFoot2, Math.max(5.5, Math.round(9 * s)), 0.56);
         flctx.restore();
 
-        const mul = (state.darkMode ? 0.62 : 1.0) * ((floorTex === 'polished' || floorTex === 'marble') ? 1.22 : 1.0);
+        const mul = (state.darkMode ? 0.55 : 1.0) * ((floorTex === 'polished' || floorTex === 'marble') ? 1.15 : 1.0);
         ctx.save();
-        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.68, 0.36 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
-        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.78, 0.52 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.55, 0.28 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
+        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(0.65, 0.42 * sunFactor * mul); ctx.drawImage(fl, 0, 0);
         ctx.restore();
       }
 
