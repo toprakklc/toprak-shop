@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TOPRAK KILIÇ</title>
+  <title>TOPRAK KILIÇ Shop — Fine Art Fotoğraf Baskıları</title>
+  <meta name="description" content="Toprak Kılıç'ın sınırlı edisyonlu ve arşivsel fine art fotoğraf baskıları. Çevrimiçi sanal galeri ve baskı mağazası.">
+  <link rel="canonical" href="https://shop.toprakkilic.co/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TOPRAK KILIÇ Shop">
+  <meta property="og:url" content="https://shop.toprakkilic.co/">
+  <meta property="og:title" content="TOPRAK KILIÇ Shop — Fine Art Fotoğraf Baskıları">
+  <meta property="og:description" content="Toprak Kılıç'ın sınırlı edisyonlu ve arşivsel fine art fotoğraf baskılarını çevrimiçi sanal galeride inceleyin.">
+  <meta property="og:image" content="https://shop.toprakkilic.co/images/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Toprak Kılıç Fine Art Fotoğraf Baskıları">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TOPRAK KILIÇ Shop — Fine Art Fotoğraf Baskıları">
+  <meta name="twitter:description" content="Toprak Kılıç'ın sınırlı edisyonlu ve arşivsel fine art fotoğraf baskılarını çevrimiçi sanal galeride inceleyin.">
+  <meta name="twitter:image" content="https://shop.toprakkilic.co/images/og-preview.jpg">
   <link id="siteFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23262320'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe6' font-family='Georgia,serif' font-size='28' letter-spacing='2'%3ETK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -968,7 +986,7 @@
       <button type="button" class="frameless-close" id="framelessCloseBtn" aria-label="Kapat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
       </button>
-      <div class="frameless-img-wrap" id="framelessImgWrap"><img id="framelessImg" src="" alt="" draggable="false" /></div>
+      <div class="frameless-img-wrap" id="framelessImgWrap"><img id="framelessImg" alt="" draggable="false" /></div>
     </div>
   </main>
 
@@ -977,6 +995,7 @@
 
     const OWNER_EMAIL = 'topraktokilic@gmail.com';
     const STORAGE_KEY = 'toprak_kilic_shop_builder_v4';
+    const CART_STORAGE_KEY = 'toprak_kilic_shop_cart_v1';
     const BASE_REF = { width: 1440, height: 760, startX: 78, panStep: 720 };
 
     const I18N = {
@@ -995,11 +1014,12 @@
         wantGlass: 'Cam istiyorum', noGlass: 'Cam istemiyorum',
         contactToBuy: 'Bu eserleri satın almak için iletişime geç',
         contactHeading: 'İletişim Bilgileri', backToCart: '← Sepete dön',
+        nameLabel: 'Adınız Soyadınız', namePlaceholder: 'Ad Soyad',
         emailLabel: 'E-posta Adresiniz', emailPlaceholder: 'ornek@mail.com',
         addressLabel: 'Adresiniz', addressPlaceholder: 'Teslimat adresinizi yazın',
         phoneLabel: 'Cep Numaranız', phonePlaceholder: '05XX XXX XX XX',
         sendInquiry: 'İletişime geç', sending: 'Gönderiliyor...',
-        formError: 'Lütfen e-posta, adres ve cep numaranızı eksiksiz girin.',
+        formError: 'Lütfen ad soyad, geçerli bir e-posta, adres ve cep numaranızı eksiksiz girin.',
         successMsg: 'Mesajınız iletildi! Birkaç gün içinde sizinle iletişime geçeceğiz.',
         localMailFallback: 'Yerel dosya (file://) üzerinden doğrudan mail gönderimi engellendiği için e-posta uygulamanızla göndermek isterseniz buraya tıklayın.',
         ariaTheme: 'Tema değiştir', ariaCart: 'Sepet', ariaClose: 'Kapat',
@@ -1020,11 +1040,12 @@
         wantGlass: 'With glass', noGlass: 'Without glass',
         contactToBuy: 'Contact to purchase these works',
         contactHeading: 'Contact Information', backToCart: '← Back to cart',
+        nameLabel: 'Full Name', namePlaceholder: 'Your full name',
         emailLabel: 'Your Email', emailPlaceholder: 'name@example.com',
         addressLabel: 'Your Address', addressPlaceholder: 'Enter your shipping address',
         phoneLabel: 'Mobile Phone Number', phonePlaceholder: '+90 5XX XXX XX XX',
         sendInquiry: 'Send inquiry', sending: 'Sending...',
-        formError: 'Please fill in your email, address, and mobile phone number.',
+        formError: 'Please enter your full name, a valid email, address, and mobile phone number.',
         successMsg: 'Your message has been sent! We will get in touch with you within a few days.',
         localMailFallback: 'Click here to send directly via your email app if testing locally (file://).',
         ariaTheme: 'Toggle theme', ariaCart: 'Cart', ariaClose: 'Close',
@@ -2423,7 +2444,39 @@
     // handled by v2.1
 
     /* Sepet, Çerçeve/Cam Seçenekleri, Kargo Notu ve Mail Gönderimi */
+    function saveCartToStorage() {
+      try {
+        const payload = {
+          items: Array.from(state.cartItems.entries()),
+          wantFrame: Boolean(state.wantFrame),
+          wantGlass: Boolean(state.wantGlass)
+        };
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {}
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return;
+        if (typeof parsed.wantFrame === 'boolean') state.wantFrame = parsed.wantFrame;
+        if (typeof parsed.wantGlass === 'boolean') state.wantGlass = parsed.wantGlass;
+        if (Array.isArray(parsed.items)) {
+          const validIds = new Set(galleryData.artworks.map((a) => a.id));
+          state.cartItems.clear();
+          parsed.items.forEach((entry) => {
+            if (Array.isArray(entry) && entry.length === 2 && validIds.has(entry[0]) && entry[1] && typeof entry[1] === 'object') {
+              state.cartItems.set(entry[0], entry[1]);
+            }
+          });
+        }
+      } catch (err) {}
+    }
+
     function syncCartUI() {
+      saveCartToStorage();
       const count = state.cartItems.size; dom.cartCount.textContent = count; dom.cartDrawerCount.textContent = count;
       document.querySelectorAll('.wall-plaque').forEach((p) => p.classList.toggle('in-cart', state.cartItems.has(p.dataset.artworkId)));
       syncDetailCartButton(); renderCartDrawer();
@@ -2453,6 +2506,10 @@
       }
 
       if (state.cartStep === 'form' && rows.length > 0) {
+        const prevName = $('custName') ? $('custName').value : '';
+        const prevEmail = $('custEmail') ? $('custEmail').value : '';
+        const prevAddress = $('custAddress') ? $('custAddress').value : '';
+        const prevPhone = $('custPhone') ? $('custPhone').value : '';
         dom.cartHeadingText.textContent = t('contactHeading'); dom.cartDrawerCount.style.display = 'none'; dom.cartFooter.style.display = 'block';
         dom.cartShippingNote.style.display = 'block';
         dom.cartContactBtn.disabled = state.isSubmitting;
@@ -2460,11 +2517,16 @@
         dom.cartBody.innerHTML = `
           <form class="contact-form-wrap" id="inquiryForm" novalidate>
             <button type="button" class="contact-back-btn" id="backToCartBtn">${t('backToCart')}</button>
-            <div class="contact-field"><label for="custEmail">${t('emailLabel')}</label><input type="email" id="custEmail" class="contact-input" placeholder="${t('emailPlaceholder')}" required /></div>
-            <div class="contact-field"><label for="custAddress">${t('addressLabel')}</label><textarea id="custAddress" class="contact-textarea" placeholder="${t('addressPlaceholder')}" required></textarea></div>
-            <div class="contact-field"><label for="custPhone">${t('phoneLabel')}</label><input type="tel" id="custPhone" class="contact-input" placeholder="${t('phonePlaceholder')}" required /></div>
+            <div class="contact-field"><label for="custName">${t('nameLabel')}</label><input type="text" id="custName" class="contact-input" placeholder="${t('namePlaceholder')}" autocomplete="name" required /></div>
+            <div class="contact-field"><label for="custEmail">${t('emailLabel')}</label><input type="email" id="custEmail" class="contact-input" placeholder="${t('emailPlaceholder')}" autocomplete="email" required /></div>
+            <div class="contact-field"><label for="custAddress">${t('addressLabel')}</label><textarea id="custAddress" class="contact-textarea" placeholder="${t('addressPlaceholder')}" autocomplete="street-address" required></textarea></div>
+            <div class="contact-field"><label for="custPhone">${t('phoneLabel')}</label><input type="tel" id="custPhone" class="contact-input" placeholder="${t('phonePlaceholder')}" autocomplete="tel" required /></div>
             <p class="contact-error" id="contactFormError">${t('formError')}</p>
           </form>`;
+        if (prevName) $('custName').value = prevName;
+        if (prevEmail) $('custEmail').value = prevEmail;
+        if (prevAddress) $('custAddress').value = prevAddress;
+        if (prevPhone) $('custPhone').value = prevPhone;
         $('backToCartBtn').addEventListener('click', () => { state.cartStep = 'list'; renderCartDrawer(); });
         return;
       }
@@ -2512,20 +2574,26 @@
 
       dom.cartBody.innerHTML = ''; dom.cartBody.appendChild(wrap);
       dom.cartBody.querySelectorAll('[data-rem]').forEach((b) => b.addEventListener('click', () => { state.cartItems.delete(b.dataset.rem); syncCartUI(); }));
-      $('optNoFrame').addEventListener('click', () => { state.wantFrame = false; renderCartDrawer(); });
-      $('optWantFrame').addEventListener('click', () => { state.wantFrame = true; renderCartDrawer(); });
-      if ($('optWantGlass')) $('optWantGlass').addEventListener('click', () => { state.wantGlass = true; renderCartDrawer(); });
-      if ($('optNoGlass')) $('optNoGlass').addEventListener('click', () => { state.wantGlass = false; renderCartDrawer(); });
+      $('optNoFrame').addEventListener('click', () => { state.wantFrame = false; saveCartToStorage(); renderCartDrawer(); });
+      $('optWantFrame').addEventListener('click', () => { state.wantFrame = true; saveCartToStorage(); renderCartDrawer(); });
+      if ($('optWantGlass')) $('optWantGlass').addEventListener('click', () => { state.wantGlass = true; saveCartToStorage(); renderCartDrawer(); });
+      if ($('optNoGlass')) $('optNoGlass').addEventListener('click', () => { state.wantGlass = false; saveCartToStorage(); renderCartDrawer(); });
       dom.cartContactBtn.disabled = false;
     }
 
     async function handleInquirySubmit() {
+      const fullName = (document.getElementById('custName')?.value || '').trim();
       const email = (document.getElementById('custEmail')?.value || '').trim();
       const address = (document.getElementById('custAddress')?.value || '').trim();
       const phone = (document.getElementById('custPhone')?.value || '').trim();
       const err = document.getElementById('contactFormError');
-      if (!email || !email.includes('@') || !address || !phone) {
-        if (err) err.classList.add('visible');
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      const phoneDigits = phone.replace(/\D/g, '').length;
+      if (fullName.length < 2 || !emailValid || address.length < 5 || phoneDigits < 7) {
+        if (err) {
+          err.textContent = t('formError');
+          err.classList.add('visible');
+        }
         return;
       }
       if (err) err.classList.remove('visible');
@@ -2546,7 +2614,7 @@
         : 'Belirtilmedi';
 
       const mailSubject = `Toprak Kılıç Shop — Yeni Baskı Talebi (${rows.length} Eser)`;
-      const mailBody = `Müşteri E-posta: ${email}\nAdres: ${address}\nCep Numarası: ${phone}\nÇerçeve / Cam: ${frameText}\n\nSeçilen Eserler:\n${worksText}\n\nToplam Tutar: ${formatPrice(total)}`;
+      const mailBody = `Ad Soyad: ${fullName}\nMüşteri E-posta: ${email}\nAdres: ${address}\nCep Numarası: ${phone}\nÇerçeve / Cam: ${frameText}\n\nSeçilen Eserler:\n${worksText}\n\nToplam Tutar: ${formatPrice(total)}`;
 
       state.isSubmitting = true;
       dom.cartContactBtn.disabled = true;
@@ -2560,6 +2628,8 @@
             access_key: '40429dcf-5f23-4eb6-814e-d6a56d63ee23',
             subject: mailSubject,
             from_name: 'Toprak Kılıç Shop',
+            name: fullName,
+            'Ad Soyad': fullName,
             email: email,
             replyto: email,
             'Cep Numarası': phone,
@@ -2573,8 +2643,11 @@
         const data = await res.json();
         if (res.ok && data.success) {
           state.isSubmitting = false;
+          state.cartItems.clear();
+          state.wantFrame = false;
+          state.wantGlass = true;
           state.cartStep = 'sent';
-          renderCartDrawer();
+          syncCartUI();
           return;
         }
       } catch (e) {}
@@ -3007,7 +3080,8 @@
     (function init() {
       const params = new URLSearchParams(window.location.search);
       if (DEFAULT_DATA.publishedMode && !params.has('edit')) dom.builderLauncherBtn.classList.add('is-hidden-published');
-      applyLanguageUI(); fullRefresh(true); requestAnimationFrame(animateCamera);
+      loadCartFromStorage();
+      applyLanguageUI(); fullRefresh(true); syncCartUI(); requestAnimationFrame(animateCamera);
     })();
   </script>
 </body>
